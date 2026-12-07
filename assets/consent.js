@@ -1,9 +1,7 @@
 (function () {
   var KEY = "whichcarfit-consent";
   var banner = document.getElementById("consent-banner");
-  var loader = document.querySelector("script[data-ga4-loader]");
-  if (!banner || !loader) return;
-  var id = loader.getAttribute("data-ga4-id") || "";
+  if (!banner) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 
@@ -13,32 +11,14 @@
   function hide() {
     banner.hidden = true;
   }
-  function load() {
-    if (!/^G-[A-Za-z0-9]+$/.test(id) || window.__ga4Loaded) return;
-    window.__ga4Loaded = true;
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
-    s.onload = function () {
-      window.gtag("js", new Date());
-      window.gtag("config", id);
-    };
-    document.head.appendChild(s);
-  }
   function grant() {
     try { localStorage.setItem(KEY, "granted"); } catch (e) {}
     window.gtag("consent", "update", { analytics_storage: "granted" });
-    load();
     hide();
   }
   function deny() {
     try { localStorage.setItem(KEY, "denied"); } catch (e) {}
-    window.gtag("consent", "update", {
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: "denied"
-    });
+    window.gtag("consent", "update", { analytics_storage: "denied" });
     hide();
   }
   var accept = document.getElementById("consent-accept");
@@ -55,6 +35,6 @@
   }
   var choice = null;
   try { choice = localStorage.getItem(KEY); } catch (e) {}
-  if (choice === "granted") grant();
-  else if (choice !== "denied") show();
+  if (choice === "granted" || choice === "denied") hide();
+  else show();
 })();
