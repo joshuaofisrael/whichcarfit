@@ -22,7 +22,7 @@ python3 _build/legal_gate.py check --no-queue
 
 `check.py` prints `issues 0`. `legal_gate.py` prints `0 HOLD_REVIEW`. `./indexnow.sh` does nothing while `NOINDEX = True`.
 
-The launch build removes the noindex meta (404 stays noindex), puts the Cloudflare beacon on every page, and loads Google Analytics 4 only after Accept on the consent banner. Consent Mode v2 defaults are denied. Cookie settings in the footer reopens the banner. The privacy page then names Google Analytics 4 and Cloudflare Web Analytics.
+The launch build removes the noindex meta (404 stays noindex), puts the Cloudflare beacon on every page, and loads Google Analytics 4 on every page. Consent Mode v2 denies analytics storage in the EEA, the UK, and Switzerland until Accept, and grants it elsewhere until Reject. Ad storage stays denied. Cookie settings in the footer reopens the banner. The privacy page then names Google Analytics 4 and Cloudflare Web Analytics.
 
 Preview rebuild, with both flags left as committed:
 

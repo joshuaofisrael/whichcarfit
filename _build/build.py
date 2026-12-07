@@ -319,6 +319,43 @@ def _is_thin(path):
     return str(path).strip("/") in _THIN_NOINDEX
 
 
+# ISO 3166-1 alpha-2. EEA is the EU 27 plus Iceland, Liechtenstein, and Norway.
+# GB and CH follow. The region-specific consent default is sent first.
+CONSENT_REGION = (
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
+    "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK",
+    "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+)
+CONSENT_KEY = "whichcarfit-consent"
+
+
+def ga4_head():
+    """Consent Mode v2, advanced. gtag.js loads on every page.
+
+    The EEA, UK, and Switzerland default denies analytics storage. Everywhere
+    else grants it. Ad storage stays denied in both. A stored Reject is
+    written with consent update before gtag config, so it overrides the
+    granted default.
+    """
+    region = ",".join("'" + c + "'" for c in CONSENT_REGION)
+    gid = E(GA4_ID)
+    return (
+        "<script>window.dataLayer=window.dataLayer||[];"
+        "function gtag(){dataLayer.push(arguments);}"
+        "gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied',"
+        "'ad_personalization':'denied','analytics_storage':'denied',"
+        "'region':[" + region + "],'wait_for_update':500});"
+        "gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied',"
+        "'ad_personalization':'denied','analytics_storage':'granted'});"
+        "(function(){var c=null;try{c=localStorage.getItem('" + CONSENT_KEY + "');}catch(e){}"
+        "if(c==='denied'){gtag('consent','update',{'analytics_storage':'denied'});}"
+        "else if(c==='granted'){gtag('consent','update',{'analytics_storage':'granted'});}"
+        "})();</script>"
+        '<script async src="https://www.googletagmanager.com/gtag/js?id=' + gid + '"></script>'
+        "<script>gtag('js',new Date());gtag('config','" + gid + "');</script>"
+    )
+
+
 def page(path, title, desc, body, jsonld=None, crumbs=None, noindex=False, legal=False, modified=PUBLISHED):
     if _is_thin(path):
         noindex = True
@@ -361,27 +398,18 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, noindex=False, legal
     else:
         beacon = ("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
                   f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script><!-- End Cloudflare Web Analytics -->")
-        # Consent defaults run before any analytics tag. The gtag loader is
-        # type=text/plain so it does not fetch until consent.js copies it
-        # after Accept. GA4_ID may be empty; the launch check rejects that.
-        head_extra = (
-            "<script>window.dataLayer=window.dataLayer||[];"
-            "function gtag(){dataLayer.push(arguments);}"
-            "gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied',"
-            "'ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500});"
-            "</script>"
-            f'<script type="text/plain" data-ga4-loader="1" data-ga4-id="{E(GA4_ID)}" '
-            f'src="https://www.googletagmanager.com/gtag/js?id={E(GA4_ID)}"></script>'
-        )
+        # Consent Mode v2 advanced. gtag.js is a real script in the head, not a
+        # text/plain placeholder. Defaults run before config. See ga4_head().
+        head_extra = ga4_head()
         banner = (
             '<div id="consent-banner" class="consent" hidden>'
-            '<p>Google Analytics 4 stays off unless you accept. Cloudflare Web Analytics counts visits and does not use cookies. '
+            '<p>Google Analytics 4 loads on every visit. In the EEA, the UK, and Switzerland, analytics cookies are set only after Accept. Elsewhere, analytics is on until you choose Reject. Cloudflare Web Analytics counts visits and does not use cookies. '
             f'<a href="{u("/privacy/")}">Privacy</a></p>'
             '<button type="button" class="btn" id="consent-accept">Accept</button>'
             '<button type="button" class="btn alt" id="consent-reject">Reject</button>'
             '</div>'
         )
-        consent_js = f'<script src="{u("/assets/consent.js")}?v=1" defer></script>'
+        consent_js = f'<script src="{u("/assets/consent.js")}?v=2" defer></script>'
         cookie_link = f' | <a href="#consent-banner" id="cookie-settings">Cookie settings</a>'
     legal_html = f'<p class="legal-line">{LEGAL_LINE}</p>' if legal else ""
     return f'''<!doctype html>
@@ -813,23 +841,27 @@ def privacy_analytics():
         return (
             "<p>This preview build does not load Cloudflare Web Analytics or Google Analytics 4. "
             "The launch build loads Cloudflare Web Analytics on every page. That product does not use cookies and does not track you across sites. "
-            "Google Analytics 4 loads only after you accept the cookie banner. Consent Mode v2 starts with ad storage, ad user data, ad personalization, and analytics storage denied, and the Google Analytics script stays unloaded until you accept.</p>"
+            "The launch build also loads Google Analytics 4 on every visit. In the EEA, the UK, and Switzerland, analytics cookies are set only after Accept, and before that only cookieless pings are sent. "
+            "Elsewhere, analytics is on by default, and a visitor can turn it off with Reject or Cookie settings, or with the Google Analytics opt-out add-on. Ad storage stays denied.</p>"
         )
     return (
         "<p>We use Cloudflare Web Analytics on every page to count visits. It does not use cookies and does not track you across sites. "
-        "We use Google Analytics 4 only after you accept the cookie banner. Consent Mode v2 keeps ad storage, ad user data, ad personalization, and analytics storage denied until then, and the Google Analytics script does not load. "
-        "If you accept, analytics storage is granted and Google Analytics 4 may set a cookie to measure visits. Accepting this banner does not grant ad storage. "
-        "Use Cookie settings in the footer to change your choice. Choosing reject after an accept sets analytics storage back to denied. A hit may already have been sent.</p>"
+        "Google Analytics 4 loads on every visit. In the EEA, the UK, and Switzerland, analytics cookies are set only after you choose Accept, and before that only cookieless pings are sent. "
+        "Elsewhere, analytics is on by default. You can turn it off with Reject or Cookie settings in the footer, or with the "
+        '<a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google Analytics opt-out add-on</a>. '
+        "Ad storage, ad user data, and ad personalization stay denied.</p>"
     )
 
 def privacy_cookies():
     if NOINDEX:
         return (
-            "<p>This preview build sets no cookies. After launch, Google Analytics 4 may set a cookie only if you accept. "
+            "<p>This preview build sets no cookies. After launch, Google Analytics 4 may set an analytics cookie. "
+            "In the EEA, the UK, and Switzerland that cookie is set only after Accept. Elsewhere it is set by default unless you choose Reject. "
             "That choice is stored in local storage on your device. Cloudflare Web Analytics does not use cookies. The site works if you reject Google Analytics 4.</p>"
         )
     return (
-        "<p>Cloudflare Web Analytics does not use cookies. Google Analytics 4 may set a cookie only after you accept. "
+        "<p>Cloudflare Web Analytics does not use cookies. Google Analytics 4 may set an analytics cookie. "
+        "In the EEA, the UK, and Switzerland that cookie is set only after you choose Accept. Elsewhere it is set by default unless you choose Reject. "
         "The accept or reject choice is stored in local storage in your browser so the banner can stay dismissed. It stays on your device. "
         f"{BRAND} does not sell personal information.</p>"
     )
@@ -883,10 +915,10 @@ def static_pages():
 <h2>Indemnity</h2><p>You agree to indemnify Joshua Israel Ventures LLC against claims arising from your misuse of the site or your breach of these terms.</p>
 <h2>Governing law</h2><p>These terms are governed by the laws of the State of Florida, United States, without regard to conflict of law rules.</p>
 <h2>Changes</h2><p>We may update these terms. The date above is the latest version. Questions: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>'''),
-        "/privacy/": ("Privacy Policy", f'''<p>Last updated 19 Nov 2026. This policy explains how {BRAND} (whichcarfit.com), a trade name of Joshua Israel Ventures LLC, a Florida limited liability company, handles information.</p>
+        "/privacy/": ("Privacy Policy", f'''<p>Last updated 7 Dec 2026. This policy explains how {BRAND} (whichcarfit.com), a trade name of Joshua Israel Ventures LLC, a Florida limited liability company, handles information.</p>
 <h2>Analytics</h2>{privacy_analytics()}
 <h2>Email</h2><p>If you email {CONTACT_EMAIL}, we receive your address and your message so we can reply. We keep them only as long as needed for that reply and for a correction log.</p>
-<h2>Advertising</h2><p>To keep {BRAND} free, pages may load Google AdSense. The AdSense account meta and script are present sitewide. Ad units are not placed on pages yet. Google and its partners may use cookies or similar technologies to serve and measure ads once units are enabled. See <a href="https://policies.google.com/technologies/ads" rel="nofollow noopener" target="_blank">how Google uses cookies in advertising</a>. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a>. Consent Mode on this site keeps ad storage denied until you accept.</p>
+<h2>Advertising</h2><p>To keep {BRAND} free, pages may load Google AdSense. The AdSense account meta and script are present sitewide. Ad units are not placed on pages yet. Google and its partners may use cookies or similar technologies to serve and measure ads once units are enabled. See <a href="https://policies.google.com/technologies/ads" rel="nofollow noopener" target="_blank">how Google uses cookies in advertising</a>. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a>. Consent Mode on this site keeps ad storage denied.</p>
 <h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses information from sites or apps that use its services</a>.</p>
 <h2>Cookies</h2>{privacy_cookies()}
 <h2>Hosting</h2><p>The site is hosted on GitHub Pages, which may log IP addresses for security and operations.</p>
@@ -908,7 +940,7 @@ def static_pages():
 <h2>Editorial independence</h2><p>No car maker pays for a change to a chart. Questions: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>'''),
     }
     legal_mod = {
-        "/privacy/": "2026-11-19",
+        "/privacy/": "2026-12-07",
         "/ad-disclosure/": "2026-11-19",
     }
     for path, (title, inner) in legal.items():

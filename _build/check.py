@@ -148,6 +148,17 @@ for f in files:
         if not NOINDEX and "does not include that beacon" in h:
             print("privacy-stale", rel)
             bad += 1
+        if not NOINDEX and (
+            "loads on every visit" not in h
+            or "cookieless pings" not in h
+            or "opt-out add-on" not in h
+            or "on by default" not in h
+        ):
+            print("privacy-consent-mode", rel)
+            bad += 1
+        if "script does not load" in h or "stays unloaded" in h or "is not loaded unless" in h:
+            print("privacy-old-gate", rel)
+            bad += 1
     if NOINDEX:
         if "beacon.min.js" in h or "googletagmanager.com/gtag/js" in h:
             print("preview-analytics", rel)
@@ -159,14 +170,44 @@ for f in files:
         if f"https://www.googletagmanager.com/gtag/js?id={GA4_ID}" not in h:
             print("no-ga4-loader", rel)
             bad += 1
-        if "gtag('consent','default'" not in h or "'analytics_storage':'denied'" not in h:
+        if 'type="text/plain"' in h and "googletagmanager.com/gtag/js" in h:
+            print("ga4-text-plain", rel)
+            bad += 1
+        if "data-ga4-loader" in h:
+            print("ga4-loader-trick", rel)
+            bad += 1
+        if "ga-disable-" in h:
+            print("ga-disable", rel)
+            bad += 1
+        region_default = h.find("gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','region':[")
+        granted_default = h.find("gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'})")
+        if region_default < 0 or granted_default < 0 or region_default > granted_default:
             print("no-consent-default", rel)
+            bad += 1
+        else:
+            region_end = h.find("],'wait_for_update':500", region_default)
+            region_blob = h[region_default:region_end if region_end > region_default else region_default]
+            missing = [c for c in (
+                "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
+                "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK",
+                "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+            ) if f"'{c}'" not in region_blob]
+            if missing or region_end < 0:
+                print("consent-region", rel, ",".join(missing))
+                bad += 1
+        denied_update = h.find("if(c==='denied'){gtag('consent','update',{'analytics_storage':'denied'});}")
+        config_at = h.find(f"gtag('config','{GA4_ID}')")
+        if denied_update < 0 or config_at < 0 or denied_update > config_at:
+            print("reject-after-config", rel)
             bad += 1
         if "'ad_storage':'denied'" not in h or "'ad_user_data':'denied'" not in h or "'ad_personalization':'denied'" not in h:
             print("no-consent-v2", rel)
             bad += 1
         if 'src="/assets/consent.js' not in h or 'id="cookie-settings"' not in h or "Cookie settings" not in h:
             print("no-consent-ui", rel)
+            bad += 1
+        if "stays off unless you accept" in h or "only after you accept the cookie banner" in h:
+            print("old-ga-gate", rel)
             bad += 1
     for link in re.findall(r'(?:href|src)="(/[^"#?]*)', h):
         p = os.path.join(ROOT, link.lstrip("/"))
