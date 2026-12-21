@@ -32,7 +32,7 @@ def _thin_rel(rel):
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEGAL = {"terms", "privacy", "disclaimer", "copyright", "ad-disclosure"}
-FOOTER = ("/about/", "/contact/", "/privacy/", "/terms/", "/disclaimer/",
+FOOTER = ("/about/", "/editorial-policy/", "/contact/", "/privacy/", "/terms/", "/disclaimer/",
           "/copyright/", "/ad-disclosure/", "/image-policy/")
 bad = 0
 titles = {}
@@ -105,8 +105,7 @@ for f in files:
     need_faq = (
         rel in ("index.html", "cars/index.html")
         or rel.startswith("fitment/")
-        or re.match(r"cars/[^/]+/index\.html$", rel)
-        or re.match(r"cars/[^/]+/[^/]+/index\.html$", rel)
+        or rel.startswith("guides/")
         or re.match(r"cars/[^/]+/[^/]+/\d{4}/index\.html$", rel)
     )
     if need_faq and "FAQPage" not in h:
