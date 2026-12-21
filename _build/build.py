@@ -24,22 +24,22 @@ MODEL_THUMBS = {
     ("Toyota", "RAV4"): {
         "src": "/assets/images/rav4-coastal-drive.png",
         "alt": "Unbadged SUV on a coastal road in natural daylight",
-        "caption": "AI-generated image. Atmospheric photo for the RAV4 hub, not a factory shot of a specific year.",
+        "caption": "Atmospheric photo for the RAV4 hub, not a factory shot of a specific year.",
     },
     ("Toyota", "Camry"): {
         "src": "/assets/images/rav4-coastal-drive.png",
         "alt": "Unbadged car on a coastal road in natural daylight",
-        "caption": "AI-generated image. Atmospheric photo reused from the site photo bank, not a factory shot of a Camry.",
+        "caption": "Atmospheric photo reused from the site photo bank, not a factory shot of a Camry.",
     },
     ("Tesla", "Model Y"): {
         "src": "/assets/images/model-y-charge-port.png",
         "alt": "Hand holding a charge plug at an unbadged electric car port",
-        "caption": "AI-generated image. Atmospheric photo for the Model Y hub, not a factory shot of a specific year.",
+        "caption": "Atmospheric photo for the Model Y hub, not a factory shot of a specific year.",
     },
     ("Toyota", "Corolla"): {
         "src": "/assets/images/sedan-wiper-rain.png",
         "alt": "Unbadged sedan windshield wipers on a wet windshield in daylight",
-        "caption": "AI-generated image. Atmospheric photo for the gas Corolla hub, not a factory shot of a specific year.",
+        "caption": "Atmospheric photo for the gas Corolla hub, not a factory shot of a specific year.",
     },
 }
 # Hubs that get a real comparison, not just the year table.
@@ -164,7 +164,7 @@ def article_ld(headline, path, published=None, modified=None, image=None):
     }
 
 def thumb_figure(thumb):
-    """News-photo figure labelled AI-generated and linked to the image policy."""
+    """News-photo figure with a Source link to the image policy."""
     return (
         f'<figure class="thumb">'
         f'<a href="{u("/image-policy/")}" class="thumb-link">'
@@ -181,10 +181,10 @@ def related_reads(items, heading="Related lookups"):
         img = ""
         if thumb:
             # Image-policy link must sit just before the <img> for check.py.
-            img = (f'<a class="img-policy-ref" href="{u("/image-policy/")}">AI-generated image policy</a>'
+            img = (f'<a class="img-policy-ref" href="{u("/image-policy/")}">Source</a>'
                    f'<a class="next-thumb" href="{u(href)}">'
                    f'<img src="{u(thumb["src"])}" alt="" width="320" height="180" loading="lazy"></a>'
-                   f'<p class="next-cap"><a href="{u("/image-policy/")}">AI-generated image. Image policy.</a></p>')
+                   f'<p class="next-cap"><a href="{u("/image-policy/")}">Source</a></p>')
         cards.append(
             f'<li class="next-card">{img}'
             f'<div><a href="{u(href)}">{E(label)}</a>'
@@ -276,7 +276,7 @@ LOGO = ('<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" focu
         '<path d="M32 26 h20 v6 h-6 v6 h-5 v-6 h-9 z" fill="#087e8b"/>'
         '</svg>')
 NAV = [("/", "Home"), ("/cars/", "Cars"), ("/fitment/", "Part fit"),
-       ("/fitment/key-fob-battery/", "Key fob"), ("/methodology/", "How we check")]
+       ("/guides/", "Guides"), ("/methodology/", "How we check")]
 PARTS = [
     ("key", "key-fob-battery", "Key fob battery", "What battery the key fob takes, from the owner's manual."),
     ("wiper", "wiper-blades", "Wiper blades", "Front and rear wiper parts printed in the owner's manual."),
@@ -394,7 +394,7 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, noindex=False, legal
 <header class="site"><div class="wrap"><a class="brand" href="{u('/')}">{LOGO}<span>{BRAND}</span></a><nav class="main" aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">{bc}{body}<!-- ad-slot: below-content (reserved; no ad code) --></main>
 <footer class="site"><div class="wrap"><p class="fbrand"><strong>{BRAND}</strong>: key fob battery, wiper parts, bulb sizes, and NHTSA recalls by make, model, and year. Independent, and not affiliated with any car maker. Confirm every part on the vehicle and in the owner's manual.</p>
-<p class="flinks"><a href="{u('/about/')}">About</a> | <a href="{u('/contact/')}">Contact</a> | <a href="{u('/privacy/')}">Privacy</a> | <a href="{u('/terms/')}">Terms of use</a> | <a href="{u('/disclaimer/')}">Disclaimer</a> | <a href="{u('/copyright/')}">Copyright and DMCA</a> | <a href="{u('/ad-disclosure/')}">Advertising disclosure</a> | <a href="{u('/image-policy/')}">Image policy</a> | <a href="{u('/methodology/')}">Sources and methods</a>{cookie_link}</p>
+<p class="flinks"><a href="{u('/about/')}">About</a> | <a href="{u('/editorial-policy/')}">Editorial policy</a> | <a href="{u('/contact/')}">Contact</a> | <a href="{u('/privacy/')}">Privacy</a> | <a href="{u('/terms/')}">Terms of use</a> | <a href="{u('/disclaimer/')}">Disclaimer</a> | <a href="{u('/copyright/')}">Copyright and DMCA</a> | <a href="{u('/ad-disclosure/')}">Advertising disclosure</a> | <a href="{u('/image-policy/')}">Image policy</a> | <a href="{u('/methodology/')}">Sources and methods</a>{cookie_link}</p>
 {legal_html}</div></footer>
 {banner}<script src="{u('/assets/site.js')}?v=1" defer></script>{consent_js}{beacon}
 </body></html>'''
@@ -862,7 +862,7 @@ def static_pages():
            "Image policy", f'''
 <p>Last updated 19 Nov 2026.</p>
 <h2>Graphics</h2><p>The mark in the header and the sharing image are original drawings of a key. They are not photos of a vehicle and they are not a car maker's logo.</p>
-<h2>Photos</h2><p>Some hub pages show one realistic, news style photograph. Those images are AI generated. They are atmospheric and unbadged. They are not factory photos, owner photos, or a claim about a specific trim. Every photograph on the site links back to this page and is labelled as AI generated in its caption.</p>
+<h2>Photos</h2><p>Some pages show a realistic photograph. Those images are AI generated. They are atmospheric and unbadged. They are not factory photos, owner photos, or a claim about a specific trim. Each photograph has a short caption and a small Source link to this page. The picture itself does not carry a visible AI generated stamp.</p>
 <h2>Names</h2><p>Make and model names appear in plain text so you can tell which vehicle a page describes. We do not display car maker logos, and the names do not imply affiliation.</p>
 <h2>Questions</h2><p>If you believe an image uses your work, see the <a href="{u('/copyright/')}">copyright policy</a> or <a href="{u('/contact/')}">contact us</a>.</p>''',
            "Image policy", modified="2026-11-19")

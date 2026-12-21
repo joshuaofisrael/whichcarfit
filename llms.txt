@@ -11,7 +11,14 @@ Independent. Not affiliated with any car maker. Confirm parts on the vehicle and
 - [Headlight bulbs](https://whichcarfit.com/fitment/headlight-bulbs/)
 - [Brake lights](https://whichcarfit.com/fitment/brake-lights/)
 - [Turn signals](https://whichcarfit.com/fitment/turn-signals/)
+- [Guides index](https://whichcarfit.com/guides/)
+- [Which key fob battery fits](https://whichcarfit.com/guides/which-key-fob-battery/)
+- [Wiper sizes and part numbers](https://whichcarfit.com/guides/wiper-blade-sizes-and-part-numbers/)
+- [How to read a bulb chart](https://whichcarfit.com/guides/how-to-read-a-bulb-chart/)
+- [NHTSA recalls and your VIN](https://whichcarfit.com/guides/nhtsa-recalls-and-your-vin/)
 - [Sources and methods](https://whichcarfit.com/methodology/)
+- [Editorial policy](https://whichcarfit.com/editorial-policy/)
+- [About](https://whichcarfit.com/about/)
 
 ## Vehicles
 - [2018 Ford F-150](https://whichcarfit.com/cars/ford/f-150/2018/)
