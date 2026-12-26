@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-26",
  "groups": [
   {
    "make": "nissan",
@@ -30,19 +30,19 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=SENTRA&modelYear=2024",
-    "count": 41,
+    "count": 42,
     "top": [
      [
       "ELECTRICAL SYSTEM",
       10
      ],
      [
-      "STEERING",
+      "POWER TRAIN",
       10
      ],
      [
-      "POWER TRAIN",
-      9
+      "STEERING",
+      10
      ],
      [
       "SUSPENSION",

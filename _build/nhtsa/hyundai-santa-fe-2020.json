@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-26",
  "groups": [
   {
    "make": "hyundai",
@@ -24,27 +24,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=hyundai&model=SANTA+FE&modelYear=2020",
-    "count": 218,
+    "count": 229,
     "top": [
      [
       "ENGINE",
-      81
+      89
      ],
      [
       "UNKNOWN OR OTHER",
-      42
+      43
      ],
      [
       "POWER TRAIN",
-      26
+      29
      ],
      [
       "ELECTRICAL SYSTEM",
       25
      ],
      [
-      "FORWARD COLLISION AVOIDANCE",
-      14
+      "FUEL/PROPULSION SYSTEM",
+      15
      ]
     ]
    }

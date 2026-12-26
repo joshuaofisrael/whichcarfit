@@ -338,16 +338,16 @@ WAVE2 = [
     ],
     note=""),
     V("Nissan", "Sentra", 2024, [('nissan', 'SENTRA')], [
-        ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
-        ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
-        ("rear", "Rear wiper", "An inch length is not printed in the wiper section we read."),
-        ("head", "Headlight", "Low: H11. High/Daytime running (Canada only): H9."),
-        ("brake", "Brake light", "Tail: W5W."),
-        ("turn", "Turn signal", "Turn/Park: 3457NAK. Turn: 3457NAK. Turn: WY21W."),
+        ("key", "Key fob battery", "Battery Replacement, page 8-23: recommended battery CR2032, or equivalent, for the Intelligent Key."),
+        ("wiper", "Front wiper", "Windshield Wiper Blades, page 8-18: a release-tab replacement procedure. No driver or passenger inch length or Nissan part number is printed."),
+        ("rear", "Rear wiper", "This sedan manual does not print a rear wiper blade length or part number."),
+        ("head", "Headlight", "Exterior and Interior Lights, page 8-27, headlight assembly Type A (halogen, if equipped): low beam 55 W, bulb H11; high beam/daytime running (Canada only) 65 W, bulb H9. Type B (if equipped) marks low beam, high beam, and daytime running with a dash, meaning a NISSAN dealer replaces that assembly."),
+        ("brake", "Brake light", "Exterior and Interior Lights, page 8-27: rear combination lamp, tail/stop/side marker, 21/5 W, bulb W21/5W. A second, separate tail lamp on the trunk lid is 5 W, bulb W5W, and the trunk lid back-up lamp is 16 W, bulb W16W."),
+        ("turn", "Turn signal", "Exterior and Interior Lights, page 8-27: front turn/park, Type A, 27/7 W, bulb 3457NAK; front turn, Type B, 27/7 W, bulb 3457NAK; rear turn (part of the rear combination lamp), 21 W, bulb WY21W."),
     ], [
-        ("2024 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2024/2024-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2024", "Remote battery CR2032. Exterior light chart in the do it yourself chapter."),
+        ("2024 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2024/2024-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2024", "Battery Replacement (page 8-23): CR2032. Windshield Wiper Blades (page 8-18): no inch length printed. Exterior and Interior Lights table (page 8-27): bulb numbers and wattages for every exterior position. Re-opened and re-read 26 Dec 2026."),
     ],
-    note=""),
+    note="Checked again 26 Dec 2026 against Nissan's own PDF. The direct answers: wiper blades, Nissan does not print an inch length for this generation Sentra, so do not buy on a length quoted anywhere else; key fob, one CR2032 lithium coin cell; headlight, Type A trim is a 55 W H11 low beam and a 65 W H9 high beam, and Type B trim's headlight rows are dashed out for dealer replacement, which on this chart means LED or an assembly Nissan does not sell as a bulb. The stop lamp most owners actually mean by \"brake light\" is the rear combination lamp's W21/5W bulb, not the separate W5W trunk lid tail lamp."),
     V("Nissan", "Rogue", 2025, [('nissan', 'ROGUE')], [
         ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
         ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
@@ -407,13 +407,13 @@ WAVE2 = [
         ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
         ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
         ("rear", "Rear wiper", "An inch length is not printed in the wiper section we read."),
-        ("head", "Headlight", "Low HB3 60 Type A High HB3 60"),
-        ("brake", "Brake light", "Tail lamp W5W 5 Type A Tail/Stop lamp P21/5W 5/21 Tail lamp LED LED Type B Tail/Stop lamp LED LED"),
-        ("turn", "Turn signal", "No matching row was extracted from the bulb wattage table."),
+        ("head", "Headlight", "Bulb Wattage table, page 8-3: Type A headlamp (halogen) is HB3 at 60 W for both low and high beam. Type B headlamp is marked LED for low, high, and the low/high sub-beam, so there is no bulb to buy on that trim."),
+        ("brake", "Brake light", "Bulb Wattage table, page 8-3: Type A rear tail/stop lamp is P21/5W at 5/21 W, with a separate W5W, 5 W tail lamp and a W5W, 5 W side marker lamp. Type B marks the tail lamp, the tail/stop lamp, and the side marker lamp LED."),
+        ("turn", "Turn signal", "Bulb Wattage table, page 8-3: front turn signal lamp, both Type A and Type B, is PY28W at 28 W. Rear turn signal lamp is PY21W at 21 W on both trims."),
     ], [
-        ("2020 Hyundai Santa Fe Owner's Manual", "https://owners.hyundaiusa.com/content/dam/hyundai/us/myhyundai/manuals/glovebox-manual/2020/santa-fe/2020%20Santa%20Fe%20Owner%27s%20Manual.pdf", "Hyundai Motor America", "2020", "Remote battery CR2032. Bulb wattage table in the specifications chapter."),
+        ("2020 Hyundai Santa Fe Owner's Manual", "https://owners.hyundaiusa.com/content/dam/hyundai/us/myhyundai/manuals/glovebox-manual/2020/santa-fe/2020%20Santa%20Fe%20Owner%27s%20Manual.pdf", "Hyundai Motor America", "2020", "Remote battery CR2032. Bulb Wattage table, page 8-3 (Specifications, Consumer information and Reporting safety defects chapter). Re-opened and re-read 26 Dec 2026."),
     ],
-    note=""),
+    note="Checked again 26 Dec 2026 against Hyundai's own PDF. The headlight bulb size most owners search for is the low beam: HB3, 60 watts, on the halogen-equipped Type A trim. High beam on that trim is also HB3 at 60 watts, from the same row. Type B trim does not use a headlight bulb at all; the table marks both beams LED, so there is no HB3, H11, or H7 number to buy for that trim and a dealer or body shop handles the sealed unit."),
     V("Hyundai", "Tucson", 2021, [('hyundai', 'TUCSON')], [
         ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
         ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
@@ -807,3 +807,11 @@ for _v in WAVE2:
         _v["seo_title"] = "2020 Malibu wipers are 25.6 and 17.7"
     if _v["make"] == "Nissan" and _v["model"] == "Sentra" and _v["year"] == "2021":
         _v["modified"] = "2026-11-20"
+    if _v["make"] == "Nissan" and _v["model"] == "Sentra" and _v["year"] == "2024":
+        _v["modified"] = "2026-12-26"
+        _v["checked_h"] = "26 Dec 2026"
+        _v["seo_title"] = "2024 Nissan Sentra wiper, key fob, bulb sizes"
+    if _v["make"] == "Hyundai" and _v["model"] == "Santa Fe" and _v["year"] == "2020":
+        _v["modified"] = "2026-12-26"
+        _v["checked_h"] = "26 Dec 2026"
+        _v["seo_title"] = "2020 Hyundai Santa Fe headlight bulb size is HB3"
