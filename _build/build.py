@@ -118,6 +118,43 @@ HUB_META = {
     },
 }
 
+# Brake light fitment hub: direct answer, bulb type reference table, and
+# contextual links. Added 26 Dec 2026. Bulb base and filament facts are from
+# the Philips automotive lighting master catalog (manufacturer datasheet),
+# checked 26 Dec 2026. Vehicle matches are only models already checked
+# against an owner's manual elsewhere on this site; a bulb type with no
+# vehicle match here says so instead of guessing one.
+BRAKE_LIGHTS_EXTRA = '''<div class="answer" aria-label="How to find the bulb">
+<p><strong>How to find your exact brake light bulb number</strong></p>
+<ol>
+<li><strong>Open the owner's manual's bulb or light-bulb table first.</strong> It is usually in the specifications or "do-it-yourself" chapter, not the tire placard. Nissan prints it as "Exterior and Interior Lights," Hyundai as "Bulb Wattage," and Toyota as "Light Bulbs." The row for your trim gives the exact trade number, or tells you the lamp is LED and not owner-serviceable.</li>
+<li><strong>Pull the old bulb and read the stamp on its plastic base.</strong> The trade number is usually molded or printed right on the base. Match the base shape too: a 3157 and a 7443 look alike and do the same job, but one has a 2.5 mm wedge and the other a 3 mm wedge, so they do not seat in each other's sockets, and a 1157 uses a twist-in bayonet base instead of a wedge at all.</li>
+<li><strong>Confirm with an OEM parts lookup by VIN</strong> at the maker's own parts counter or dealer parts department, not a generic aftermarket cross-reference page. Give them the 17-character VIN from the driver's door jamb, because the same model year can ship more than one rear lamp package, as the Type A and Type B rows on several year pages on this site show.</li>
+</ol>
+</div>
+<h2>Brake and stop lamp bulb types, by trade number</h2>
+<p>These are the trade numbers that come up most often when owners search for a brake light bulb. The base and filament facts are from the Philips automotive lighting master catalog, a manufacturer datasheet, checked 26 Dec 2026. The right-hand column only names a vehicle when its own owner's-manual page on this site already confirms that number; where we have not verified a match, the row says so instead of guessing.</p>
+<div class="tablewrap"><table class="list">
+<thead><tr><th scope="col">Trade number</th><th scope="col">Base and filament</th><th scope="col">What it is used for</th><th scope="col">Verified on this site</th></tr></thead>
+<tbody>
+<tr><td>1157 (P21/5W)</td><td>BAY15d bayonet, dual filament (bright stop, dim tail)</td><td>Combined tail and stop lamp on vehicles with a twist-in bayonet socket</td><td>Not yet confirmed on a page here. Check your own manual's bulb chart before buying one.</td></tr>
+<tr><td>3157 / 3157K / 3157A</td><td>W2.5x16q wedge, dual filament</td><td>Combined tail and stop lamp, common on American-brand trucks and SUVs</td><td><a href="/cars/ford/f-150/2018/">2018 Ford F-150</a> · <a href="/cars/ford/f-150/2020/">2020 Ford F-150</a> · <a href="/cars/jeep/wrangler/2020/">2020 Jeep Wrangler</a></td></tr>
+<tr><td>7440 / 7440LL</td><td>W3x16d wedge, single filament</td><td>A single-filament bulb, so each one lights only one job in a multi-bulb tail lamp housing</td><td><a href="/cars/ram/1500/2020/">2020 Ram 1500</a> (base rear tail, turn, and stop lamp housing, per that page, lists 7440LL as one option)</td></tr>
+<tr><td>7443</td><td>W3x16q wedge, dual filament</td><td>Combined tail and stop lamp, the same job as a 3157 but a different, non-interchangeable wedge width</td><td>Not yet confirmed on a page here. Check your own manual's bulb chart before buying one.</td></tr>
+<tr><td>W21/5W / P21/5W</td><td>Wedge or bayonet, dual filament (the maker's own table names the base)</td><td>Combined tail and stop lamp, the number Hyundai, Ford, and Nissan print for this position</td><td><a href="/cars/hyundai/santa-fe/2020/">2020 Hyundai Santa Fe</a> · <a href="/cars/ford/ranger/2023/">2023 Ford Ranger</a> · <a href="/cars/nissan/sentra/2024/">2024 Nissan Sentra</a></td></tr>
+<tr><td>921 / 912</td><td>T15 wedge, single filament</td><td>Center high-mounted stop lamp or a cargo lamp, not the main brake lamp</td><td>921: <a href="/cars/ford/f-150/2018/">2018 Ford F-150</a> · <a href="/cars/ram/1500/2020/">2020 Ram 1500</a>. 912: <a href="/cars/ford/f-150/2020/">2020 Ford F-150</a> (cargo box lamp).</td></tr>
+<tr><td>LED assembly, not owner-serviceable</td><td>No trade number; the lamp is a sealed unit</td><td>A dealer or body shop replaces the whole housing instead of a bulb</td><td><a href="/cars/honda/cr-v/2025/">2025 Honda CR-V</a> · <a href="/cars/honda/accord/2023/">2023 Honda Accord</a> · <a href="/cars/ford/escape/2022/">2022 Ford Escape</a></td></tr>
+</tbody>
+</table></div>
+<p>Checked 26 Dec 2026. Source for the base and filament facts: <a href="https://www.philips.com/c-dam/b2c/en_US/generic/support-home/support-page-product-flyers/automotive-lighting-tab-product-flyers/philips-automotive-lighting-master-catalog-2002-2022.pdf" rel="nofollow noopener" target="_blank">Philips automotive lighting master catalog</a>. Vehicle rows are sourced to the owner's manual cited on that vehicle's own page, not to this catalog.</p>
+<h2>Related car pages and other fitment guides</h2>
+<p>The brake or stop lamp shares a socket with the tail lamp on most of these vehicles, so the <a href="/fitment/wiper-blades/">wiper blade</a> and <a href="/fitment/headlight-bulbs/">headlight bulb</a> hubs are worth a look on the same visit. The <a href="/fitment/turn-signals/">turn signal hub</a> covers the bulb right next to it on many of these charts, since a rear combination lamp often packs tail, stop, and turn into one housing with two or three bulbs. Year pages with a verified brake or stop lamp number: <a href="/cars/ford/f-150/2018/">2018 Ford F-150</a>, <a href="/cars/ford/ranger/2023/">2023 Ford Ranger</a>, <a href="/cars/ram/1500/2020/">2020 Ram 1500</a>, <a href="/cars/jeep/wrangler/2020/">2020 Jeep Wrangler</a>, <a href="/cars/hyundai/santa-fe/2020/">2020 Hyundai Santa Fe</a>, and <a href="/cars/nissan/sentra/2024/">2024 Nissan Sentra</a>.</p>
+<aside class="compare" aria-label="Check another vehicle or fitment guide">
+<h2>Check another vehicle or fitment guide</h2>
+<p>Open a year page in the list below for the full chart and the manual link, or browse another part hub: <a href="/fitment/key-fob-battery/">Key fob battery</a> · <a href="/fitment/wiper-blades/">Wiper blades</a> · <a href="/fitment/headlight-bulbs/">Headlight bulbs</a> · <a href="/fitment/turn-signals/">Turn signals</a>.</p>
+<p><a href="/">Use the year picker</a> to jump straight to your make, model, and year.</p>
+</aside>'''
+
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
@@ -747,20 +784,38 @@ def fitment_pages():
         q = f"Which {label.lower()} fits my car?"
         a = (f"Pick the make, model, and year. The list on this page is every {label.lower()} line we copied from an owner's manual. "
              "Open that year for the full wording and the manual link. A part from a different year is not a match.")
-        hub_faqs = [(q, a)]
+        if slug == "brake-lights":
+            hub_faqs = [
+                (q, a),
+                ("How do I find the exact brake light bulb number for my car?",
+                 "Three steps: open the owner's manual's bulb table for your trim, read the trade number stamped on the base of the old bulb, and confirm with an OEM parts lookup by VIN at the maker's own parts counter. The reference table on this page covers the common trade numbers, 7443, 3157, 1157, and 7440, plus LED assemblies, and says which ones we have verified against a manual on this site."),
+            ]
+        else:
+            hub_faqs = [(q, a)]
         faq_html = "".join(f"<details><summary>{E(qq)}</summary><p>{E(aa)}</p></details>" for qq, aa in hub_faqs)
         faqld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": qq, "acceptedAnswer": {"@type": "Answer", "text": aa}} for qq, aa in hub_faqs]}
         others = " · ".join(
             f'<a href="{u("/fitment/" + oslug + "/")}">{E(olabel)}</a>'
             for _, oslug, olabel, _ in PARTS if oslug != slug)
+        if slug == "brake-lights":
+            top_answer = f'<p>{E(blurb)} The reference table below groups the common trade numbers by base and filament, and says which ones we have checked against an owner\'s manual.</p>'
+            extra = BRAKE_LIGHTS_EXTRA
+        else:
+            top_answer = f'<p class="answer">{E(blurb)} Open the year page for the full chart and the manual link. A figure from one year is not a figure for the next year.</p>'
+            extra = ""
         body = f'''<h1>{E(part_title)}</h1>
-<p class="answer">{E(blurb)} Open the year page for the full chart and the manual link. A figure from one year is not a figure for the next year.</p>
+{top_answer}{extra}
 <section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Which {E(label.lower())} fits my car?</h2>{faq_html}</section>
 <ul>{"".join(lis)}</ul>
 <p>Related: {others} · <a href="{u('/fitment/')}">How to read these charts</a> · <a href="{u('/cars/')}">All cars</a> · <a href="{u('/')}">Use the year picker</a></p>'''
+        hub_desc = (
+            "Check brake light bulb compatibility against the manual's chart, the base stamp, or an OEM lookup. Reference table for 3157, 7443, 1157, 7440, and LED."
+            if slug == "brake-lights" else
+            f"Which {label.lower()} fits your car? Every line here is copied from that model year's owner's manual."
+        )
         write(path, page(path, part_title,
-                         f"Which {label.lower()} fits your car? Every line here is copied from that model year's owner's manual.",
+                         hub_desc,
                          body, [article_ld(part_title, path), faqld],
                          [("/", "Home"), ("/fitment/", "Part fit"), (path, label)], modified=latest(listed)))
 
