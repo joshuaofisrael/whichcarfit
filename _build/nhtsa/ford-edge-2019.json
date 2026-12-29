@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "ford",
@@ -30,11 +30,11 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=ford&model=EDGE&modelYear=2019",
-    "count": 779,
+    "count": 782,
     "top": [
      [
       "POWER TRAIN",
-      468
+      469
      ],
      [
       "ENGINE",
@@ -42,7 +42,7 @@
      ],
      [
       "UNKNOWN OR OTHER",
-      77
+      79
      ],
      [
       "ELECTRICAL SYSTEM",

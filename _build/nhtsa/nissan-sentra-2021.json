@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "nissan",
@@ -30,19 +30,19 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=SENTRA&modelYear=2021",
-    "count": 133,
+    "count": 137,
     "top": [
      [
-      "FORWARD COLLISION AVOIDANCE",
-      40
-     ],
-     [
       "STEERING",
-      40
+      42
      ],
      [
       "ELECTRICAL SYSTEM",
-      38
+      40
+     ],
+     [
+      "FORWARD COLLISION AVOIDANCE",
+      40
      ],
      [
       "SERVICE BRAKES",

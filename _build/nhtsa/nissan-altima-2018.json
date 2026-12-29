@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "nissan",
@@ -24,7 +24,7 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=ALTIMA&modelYear=2018",
-    "count": 226,
+    "count": 227,
     "top": [
      [
       "UNKNOWN OR OTHER",

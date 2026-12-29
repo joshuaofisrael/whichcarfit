@@ -1,0 +1,71 @@
+{
+ "retrieved": "2026-12-29",
+ "groups": [
+  {
+   "make": "honda",
+   "model": "CIVIC",
+   "recalls": {
+    "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=honda&model=CIVIC&modelYear=2020",
+    "count": 5,
+    "items": [
+     {
+      "id": "21V215000",
+      "component": "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP",
+      "date": "25/03/2021",
+      "park": false
+     },
+     {
+      "id": "23V458000",
+      "component": "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:MASTER CYLINDER",
+      "date": "29/06/2023",
+      "park": false
+     },
+     {
+      "id": "23V858000",
+      "component": "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP",
+      "date": "19/12/2023",
+      "park": false
+     },
+     {
+      "id": "24V064000",
+      "component": "AIR BAGS:SENSOR:OCCUPANT CLASSIFICATION:FRONT PASSENGER",
+      "date": "01/02/2024",
+      "park": false
+     },
+     {
+      "id": "26V332000",
+      "component": "AIR BAGS:SENSOR:OCCUPANT CLASSIFICATION:FRONT PASSENGER",
+      "date": "22/05/2026",
+      "park": false
+     }
+    ]
+   },
+   "complaints": {
+    "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=honda&model=CIVIC&modelYear=2020",
+    "count": 244,
+    "top": [
+     [
+      "ELECTRICAL SYSTEM",
+      39
+     ],
+     [
+      "UNKNOWN OR OTHER",
+      39
+     ],
+     [
+      "POWER TRAIN",
+      34
+     ],
+     [
+      "STEERING",
+      34
+     ],
+     [
+      "AIR BAGS",
+      31
+     ]
+    ]
+   }
+  }
+ ]
+}

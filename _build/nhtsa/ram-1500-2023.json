@@ -1,12 +1,12 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "ram",
    "model": "1500",
    "recalls": {
     "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&model=1500&modelYear=2023",
-    "count": 11,
+    "count": 12,
     "items": [
      {
       "id": "23V059000",
@@ -72,6 +72,12 @@
       "id": "26V495000",
       "component": "SEAT BELTS:REAR/OTHER:ANCHORAGE",
       "date": "30/07/2026",
+      "park": false
+     },
+     {
+      "id": "26V756000",
+      "component": "EXTERIOR LIGHTING:BRAKE LIGHTS",
+      "date": "19/11/2026",
       "park": false
      }
     ]

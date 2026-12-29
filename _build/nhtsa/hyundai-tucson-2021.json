@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "hyundai",
@@ -18,7 +18,7 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=hyundai&model=TUCSON&modelYear=2021",
-    "count": 84,
+    "count": 85,
     "top": [
      [
       "ENGINE",
@@ -26,11 +26,11 @@
      ],
      [
       "ELECTRICAL SYSTEM",
-      12
+      13
      ],
      [
       "SERVICE BRAKES",
-      12
+      13
      ],
      [
       "UNKNOWN OR OTHER",

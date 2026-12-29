@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-20",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "chevrolet",
@@ -36,23 +36,23 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=chevrolet&model=EQUINOX&modelYear=2020",
-    "count": 322,
+    "count": 327,
     "top": [
      [
       "SERVICE BRAKES",
-      117
+      119
      ],
      [
       "ENGINE",
-      95
+      96
      ],
      [
       "FUEL/PROPULSION SYSTEM",
-      52
+      53
      ],
      [
       "ELECTRICAL SYSTEM",
-      44
+      45
      ],
      [
       "UNKNOWN OR OTHER",

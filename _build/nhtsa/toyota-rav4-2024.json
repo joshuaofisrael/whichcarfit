@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-19",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "toyota",
@@ -30,15 +30,15 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=toyota&model=RAV4&modelYear=2024",
-    "count": 177,
+    "count": 185,
     "top": [
      [
       "UNKNOWN OR OTHER",
-      49
+      53
      ],
      [
       "ENGINE",
-      39
+      41
      ],
      [
       "ELECTRICAL SYSTEM",
@@ -46,11 +46,11 @@
      ],
      [
       "STEERING",
-      27
+      28
      ],
      [
       "SERVICE BRAKES",
-      18
+      19
      ]
     ]
    }

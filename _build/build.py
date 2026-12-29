@@ -24,22 +24,22 @@ MODEL_THUMBS = {
     ("Toyota", "RAV4"): {
         "src": "/assets/images/rav4-coastal-drive.png",
         "alt": "Unbadged SUV on a coastal road in natural daylight",
-        "caption": "AI-generated image. Atmospheric photo for the RAV4 hub, not a factory shot of a specific year.",
+        "caption": "Atmospheric photo for the RAV4 hub, not a factory shot of a specific year.",
     },
     ("Toyota", "Camry"): {
         "src": "/assets/images/rav4-coastal-drive.png",
         "alt": "Unbadged car on a coastal road in natural daylight",
-        "caption": "AI-generated image. Atmospheric photo reused from the site photo bank, not a factory shot of a Camry.",
+        "caption": "Atmospheric photo reused from the site photo bank, not a factory shot of a Camry.",
     },
     ("Tesla", "Model Y"): {
         "src": "/assets/images/model-y-charge-port.png",
         "alt": "Hand holding a charge plug at an unbadged electric car port",
-        "caption": "AI-generated image. Atmospheric photo for the Model Y hub, not a factory shot of a specific year.",
+        "caption": "Atmospheric photo for the Model Y hub, not a factory shot of a specific year.",
     },
     ("Toyota", "Corolla"): {
         "src": "/assets/images/sedan-wiper-rain.png",
         "alt": "Unbadged sedan windshield wipers on a wet windshield in daylight",
-        "caption": "AI-generated image. Atmospheric photo for the gas Corolla hub, not a factory shot of a specific year.",
+        "caption": "Atmospheric photo for the gas Corolla hub, not a factory shot of a specific year.",
     },
 }
 # Hubs that get a real comparison, not just the year table.
@@ -60,6 +60,11 @@ HUB_EXTRA = {
 <p>All three books say to replace the remote battery with a CR2032. The 2022 headlamp chapter shows a bi-halogen bulb procedure and does not print a trade number. The same chapter says LED assemblies go to the dealer. Open the <a href="/cars/chevrolet/equinox/2020/">2020</a>, <a href="/cars/chevrolet/equinox/2021/">2021</a>, or <a href="/cars/chevrolet/equinox/2022/">2022</a> page for the full line and that year's recalls. The <a href="/fitment/wiper-blades/">wiper hub</a> lists every length we have copied.</p>''',
     ("Chevrolet", "Malibu"): '''<p>The 2020 Malibu book was opened again on 21 Nov 2026. Document 13555849, CRC 8/16/19. The maintenance replacement parts table on page 314 prints a driver blade of 650 mm (25.6 in), GM part 23353586, and a passenger blade of 450 mm (17.7 in), GM part 23353587. There is no rear wiper line in that table. The remote battery line is still CR2032. The LED Lighting section says the vehicle has several LED lamps and to contact the dealer for an LED assembly. It does not print a halogen trade number.</p>
 <p>The <a href="/cars/chevrolet/malibu/2021/">2021</a> and <a href="/cars/chevrolet/malibu/2022/">2022</a> pages already quote 25.6 in and 17.7 in from those years' books. Those two PDFs were not opened again today, so this paragraph does not add part numbers for them. The refreshed chart is on the <a href="/cars/chevrolet/malibu/2020/">2020 Malibu page</a>.</p>''',
+    ("Honda", "Civic"): '''<p>Three Civic sedan books are on this site, and they are not interchangeable with a hatchback or a coupe. Checked 29 Dec 2026 against Honda's own PDFs.</p>
+<p>The <a href="/cars/honda/civic/2018/">2018</a>, <a href="/cars/honda/civic/2019/">2019</a>, and <a href="/cars/honda/civic/2020/">2020</a> sedan books each print CR1620 for a master key with a remote transmitter and CR2032 for the smart entry remote. The page number moves: 562 in 2018, 596 in 2019, and 592 to 593 in 2020. Do not buy from the model name alone. Match the remote in your hand.</p>
+<p>Halogen low beam is H11, 55 W, and halogen high beam is HB3, 60 W, on the trims those rows cover. Other trims are LED, and Honda says a dealer replaces that assembly. Brake lights are 21 W. The high-mount brake light is 21 W without SPORT mode and LED with SPORT mode. None of the three wiper chapters prints an inch length. A 2021 or later Civic sedan manual was not opened, so those years are not on this hub.</p>''',
+    ("Nissan", "Sentra"): '''<p>The Sentra books from 2020 through 2025 were opened again on 29 Dec 2026. The earlier pages listed the brake light as Tail W5W. That W5W row is the trunk-lid tail lamp. The stop lamp is the rear combination tail/stop/side marker: 21/5 W, bulb W21/5W. Back-up is W16W. The Intelligent Key takes a CR2032.</p>
+<p>Type A headlights print H11 low beam and H9 high beam, the H9 row marked Canada only. Type B dashes the headlamp rows for dealer replacement. The 2020 book still prints an H8 fog bulb on Type A. The 2021, 2022, and 2023 books still print a Type C headlight assembly. The 2024 and 2025 books do not. No Sentra book we opened prints a wiper inch length. Open the year page for that year's NHTSA list. A shared bulb chart is not a shared recall list.</p>''',
     ("Toyota", "Corolla"): '''<p>This hub is the gas Corolla sedan. It is not the <a href="/cars/toyota/corolla-hybrid/">Corolla Hybrid</a> and not the <a href="/cars/toyota/corolla-cross-hybrid/">Corolla Cross Hybrid</a>. Checked 21 Nov 2026.</p>
 <p>Three gas books print one key and one exterior table, so they are one page. <a href="https://assets.sia.toyota.com/publications/en/om-s/OM02580U/pdf/OM02580U.pdf" rel="nofollow noopener" target="_blank">2020, OM02580U</a>, <a href="https://assets.sia.toyota.com/publications/en/om-s/OM02582U/pdf/OM02582U.pdf" rel="nofollow noopener" target="_blank">2021, OM02582U</a>, and <a href="https://assets.sia.toyota.com/publications/en/om-s/OM02617U/pdf/OM02617U.pdf" rel="nofollow noopener" target="_blank">2022, OM02617U</a>. Helm sells OM02617U as the 2022 Corolla owner's manual. The key is a CR2032. The light bulb table prints front side marker 5 W with no trade number, front turn and parking 7444NA at 28/8 W on cars without side turn signals, rear side marker (bulb type) 5 W, rear turn 21 W, and back-up 16 W. Headlights, daytime running lights, stop lights, and tail lights are on the dealer list. None of the three books prints a wiper inch length. That chart is on the <a href="/cars/toyota/corolla/2020/">2020 Corolla page</a>.</p>
 <p>The 2023 book <a href="https://assets.sia.toyota.com/publications/en/om-s/OM02568U/pdf/OM02568U.pdf" rel="nofollow noopener" target="_blank">OM02568U</a> (software identifier corolla.2023.2304.cv.vh) and the 2024 book <a href="https://assets.sia.toyota.com/publications/en/om-s/OM02684U/pdf/OM02684U.pdf" rel="nofollow noopener" target="_blank">OM02684U</a> (corolla.2024.2309.cv.vh) split the key: CR2032 without a smart key system, CR2450 with one. The wattage numbers match the earlier table. The dealer list adds front side marker lights (LED type). An earlier 2023 printing, OM02525U, prints the same split and the same table. That chart is on the <a href="/cars/toyota/corolla/2023/">2023 Corolla page</a>.</p>
@@ -67,7 +72,55 @@ HUB_EXTRA = {
 }
 
 # Optional hub title, description, and visible FAQs. Titles stay under 60 characters.
+MAKE_EXTRA = {
+    "Ford": '''<p>Ford is the make where a parts-counter guess fails most often. Several books print two key fob cells on one page, a Motorcraft wiper number with no inches, and a bulb chart that splits halogen and LED by trim. The year pages quote those books. This hub is the map, not a single Ford chart.</p>
+<p>The 2018 and 2020 F-150 books print CR2032 for an integrated keyhead transmitter and CR2450 for an Intelligent Access key. The 2022 F-150 book still prints both cells. The 2020 Escape and 2020 Expedition books use the same split. The 2020 Mustang book prints one CR2450. The 2019 Edge, 2020 Fusion, and 2023 Ranger pages say the US manuals we opened print a coin-type 3 volt lithium battery and do not print the CR number. Do not fill those blanks with the F-150 cells.</p>
+<p>Ford manuals on this site print Motorcraft wiper numbers and do not print inch lengths. The F-150 windshield number changes across the years we checked: WW-2242 or WW-2247 in 2018, WW-2248 in 2020, WW-2208 in 2022. We do not convert those numbers into inches.</p>''',
+    "Honda": '''<p>Honda books on this site often print two key fob cells, then drop one of them in a later generation. The 2018, 2019, and 2020 Civic sedan books print CR1620 for a master key with a remote and CR2032 for the smart entry remote. The 2020 CR-V book prints the same split. The 2023 Accord and the 2023 to 2025 CR-V books print CR2032 only.</p>
+<p>Halogen Civic and older CR-V headlights use H11 low beam and HB3 high beam, or LED on other trims. From the 2023 CR-V books, headlights are LED. None of the Honda wiper chapters we opened prints an inch length. Open the year, then match the remote and the lamp on the car.</p>''',
+    "Chevrolet": '''<p>Chevrolet books on this site often print wiper inches and a GM part number. That is not true of every year. The 2020 Equinox book prints 23.6, 17.7, and 11.8 inches. The 2021 and 2022 books print 24, 18, and 12, and the 2022 driver part changes to 84566977. The 2020 Malibu book prints 25.6 and 17.7 inches. Silverado and Tahoe books print their own lengths on the year pages.</p>
+<p>The 2020 to 2022 Equinox, Malibu, Silverado, and Tahoe books we opened say to replace the remote battery with a CR2032, or equivalent. A later generation can change that cell. Do not carry a 2022 Equinox CR2032 onto a year whose book we have not opened. Headlamp chapters on these GM books often send LED assemblies to the dealer and do not print a halogen trade number.</p>''',
+    "Nissan": '''<p>Nissan Sentra, Altima, and Rogue books on this site print a CR2032 Intelligent Key. The Sentra bulb chart is the one that punishes a careless reading: the stop lamp is W21/5W, and a separate trunk-lid tail lamp is W5W. Altima and Rogue charts differ by year. Several Rogue books mark the headlights LED and send that assembly to a dealer.</p>
+<p>None of the Nissan wiper sections we opened prints an inch length. Open the year page. A 2020 Sentra fog row is not a 2024 Sentra fog row, even when the key cell stays CR2032.</p>''',
+    "Toyota": '''<p>Toyota often splits gas and hybrid books. The gas Corolla hub is not the Corolla Hybrid page. The 2019 through 2024 Camry books share one bulb chart and a CR2032 key, so those years live on the 2023 Camry page. The 2025 Camry Hybrid book prints CR2450. RAV4 pages on this site are the gas books, not Hybrid or Prime.</p>
+<p>Toyota manuals we opened often describe wiper-insert replacement and do not print an inch length. The light-bulb table lists the bulbs an owner can change. Other lamps sit on a dealer list. Match type A, B, or C when the RAV4 book splits the front lamp package.</p>''',
+    "Hyundai": '''<p>The Hyundai Tucson, Elantra, and Santa Fe books on this site print CR2032 for the remote key and the smart key. Several of those books show how to change the front blades and do not print a blade length. Measure the old blade or use the VIN at a parts counter. Do not borrow a length from another make.</p>
+<p>Bulb rows differ by model. The 2020 Tucson chart we copied prints low H7 55 and high HB3 60. Open the year page for the row that matches the lamp on the car.</p>''',
+    "Jeep": '''<p>The Wrangler books on this site print CR2450. The 2023 Cherokee book prints CR2032. The 2025 Grand Cherokee book prints CR2450. Those cells are not interchangeable. The Wrangler and Cherokee wiper sections we read do not print an inch length.</p>
+<p>Headlamp rows split halogen and LED by package. Open the year page and match the lamp on the vehicle. A Wrangler chart is not a Grand Cherokee chart.</p>''',
+    "Ram": '''<p>The 2020, 2023, and 2026 Ram 1500 books on this site print CR2450 for the key fob. The wiper sections we read do not print an inch length. The 2026 book we opened sends LED lamps to a dealer and does not print the halogen numbers used in earlier Ram books. Those earlier numbers are not copied forward.</p>''',
+    "GMC": '''<p>The 2020 and 2021 Sierra 1500 books print 21.7 inch front wipers and a CR2032 remote battery. No rear wiper length is printed. The bulb replacement chapter says the vehicle has several LED lamps and to contact a dealer for an LED assembly. Open the year page rather than borrowing a Silverado chart, even when the lengths look similar.</p>''',
+    "Mazda": '''<p>The 2019 CX-5 book prints a CR2025 key transmitter battery. The 2020, 2021, and 2022 books print CR2032. The cases look similar. The cells are not. None of those wiper sections prints an inch length. Mazda's folder year and the edition code in the book can differ, so the year page names the book we opened.</p>''',
+    "Tesla": '''<p>Tesla does not print a separate owner's manual for each Model Y year. The 2020 to 2024 book and the 2025 and later North America PDF are two books. Both print driver 26 inches (650 mm) and passenger 20 inches (500 mm), and both print CR2032 for the accessory key fob. The key card section does not print a coin cell. A phone key uses the phone. Neither book prints a headlamp trade number. Do not copy the 2020 recall list onto a later car.</p>''',
+    "Dodge": '''<p>The 2023 Durango book on this site prints CR2032. The wiper section we read does not print an inch length. Open the year page for the bulb rows from that book. A Durango chart is not a Jeep or Ram chart.</p>''',
+    "Lincoln": '''<p>The 2020 Nautilus book prints CR2450, Motorcraft WW-2350 driver side and WW-1750 passenger side, and WW-1206 for the rear window. No inch length is printed. The bulb chart says the exterior lamps are LED and not serviceable. See a dealer if one fails.</p>''',
+}
+
 HUB_META = {
+    ("Honda", "Civic"): {
+        "title": "Which Civic key fob battery fits?",
+        "desc": "2018 to 2020 Civic sedan books print CR1620 for a master key remote and CR2032 for the smart entry remote.",
+        "faqs": [
+            ("Which key fob battery fits a Honda Civic sedan?",
+             "The 2018, 2019, and 2020 sedan books print CR1620 for a master key with a remote transmitter and CR2032 for the smart entry remote. Match the remote in your hand. A hatchback or coupe book can differ."),
+            ("Which wiper blade fits a Honda Civic?",
+             "The 2018, 2019, and 2020 sedan wiper chapters describe changing the blade rubber. They do not print a driver or passenger inch length."),
+            ("Which bulb fits a Honda Civic sedan?",
+             "Halogen low beam is H11, 55 W, and halogen high beam is HB3, 60 W, on the trims those rows cover. Other trims are LED. Brake lights are 21 W. The high-mount brake light is 21 W without SPORT mode and LED with SPORT mode."),
+        ],
+    },
+    ("Nissan", "Sentra"): {
+        "title": "Which Sentra stop lamp bulb fits?",
+        "desc": "2020 to 2025 Sentra stop lamp is W21/5W. The trunk-lid tail lamp is W5W. The Intelligent Key takes a CR2032.",
+        "faqs": [
+            ("Which brake light bulb fits a Nissan Sentra?",
+             "The 2020 through 2025 charts print W21/5W for the rear combination tail/stop/side marker. The separate trunk-lid tail lamp is W5W. Do not buy W5W for the stop lamp."),
+            ("Which key fob battery fits a Nissan Sentra?",
+             "The 2020 through 2025 books print CR2032, or equivalent, for the Intelligent Key."),
+            ("Which headlight bulb fits a Nissan Sentra?",
+             "Type A prints H11 low beam and H9 high beam, with the H9 row marked Canada only. Type B dashes the headlamp rows for dealer replacement. The 2021 to 2023 books also print a Type C assembly. The 2024 and 2025 books do not."),
+        ],
+    },
     ("Honda", "CR-V"): {
         "title": "Which CR-V bulb and key fob fits?",
         "desc": "2020 and 2022 CR-V low beam is H11 or LED. 2023 to 2025 headlights are LED, and the rear turn is 21 W amber.",
@@ -164,7 +217,7 @@ def article_ld(headline, path, published=None, modified=None, image=None):
     }
 
 def thumb_figure(thumb):
-    """News-photo figure labelled AI-generated and linked to the image policy."""
+    """News-photo figure linked to the image policy."""
     return (
         f'<figure class="thumb">'
         f'<a href="{u("/image-policy/")}" class="thumb-link">'
@@ -181,10 +234,10 @@ def related_reads(items, heading="Related lookups"):
         img = ""
         if thumb:
             # Image-policy link must sit just before the <img> for check.py.
-            img = (f'<a class="img-policy-ref" href="{u("/image-policy/")}">AI-generated image policy</a>'
+            img = (f'<a class="img-policy-ref" href="{u("/image-policy/")}">Image policy</a>'
                    f'<a class="next-thumb" href="{u(href)}">'
                    f'<img src="{u(thumb["src"])}" alt="" width="320" height="180" loading="lazy"></a>'
-                   f'<p class="next-cap"><a href="{u("/image-policy/")}">AI-generated image. Image policy.</a></p>')
+                   f'<p class="next-cap"><a href="{u("/image-policy/")}">Atmospheric photo. Image policy.</a></p>')
         cards.append(
             f'<li class="next-card">{img}'
             f'<div><a href="{u(href)}">{E(label)}</a>'
@@ -276,7 +329,8 @@ LOGO = ('<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" focu
         '<path d="M32 26 h20 v6 h-6 v6 h-5 v-6 h-9 z" fill="#087e8b"/>'
         '</svg>')
 NAV = [("/", "Home"), ("/cars/", "Cars"), ("/fitment/", "Part fit"),
-       ("/fitment/key-fob-battery/", "Key fob"), ("/methodology/", "How we check")]
+       ("/fitment/key-fob-battery/", "Key fob"), ("/guides/", "Guides"),
+       ("/methodology/", "How we check")]
 PARTS = [
     ("key", "key-fob-battery", "Key fob battery", "What battery the key fob takes, from the owner's manual."),
     ("wiper", "wiper-blades", "Wiper blades", "Front and rear wiper parts printed in the owner's manual."),
@@ -289,6 +343,14 @@ def part_anchors():
     return " · ".join(
         f'<a href="{u("/fitment/" + slug + "/")}">{E(label)}</a>'
         for _, slug, label, _ in PARTS)
+
+def human_date(iso):
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    try:
+        y, m, d = iso.split("-")
+        return f"{int(d)} {months[int(m) - 1]} {y}"
+    except Exception:
+        return iso
 
 def latest(vs):
     # A hub page's lastmod should reflect the newest vehicle it lists,
@@ -389,7 +451,7 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, noindex=False, legal
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
 <meta name="robots" content="{robots}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{url('/og.png')}"><meta property="og:image:alt" content="Which Car Fit key mark"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{url('/og.png')}">
-<link rel="icon" href="{u('/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{u('/assets/style.css')}?v=4">{head_extra}{ldh}
+<link rel="icon" href="{u('/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{u('/assets/style.css')}?v=5">{head_extra}{ldh}
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="{u('/')}">{LOGO}<span>{BRAND}</span></a><nav class="main" aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">{bc}{body}<!-- ad-slot: below-content (reserved; no ad code) --></main>
@@ -411,7 +473,7 @@ def vehicle_page(v, by_model):
     # later carry their own real checked date in v["checked_h"].
     checked = v.get("checked_h", PUBLISHED_H)
     name = f"{v['year']} {v['make']} {v['model']}"
-    title = v.get("seo_title") or f"Which parts fit a {name}?"
+    title = v.get("seo_title") or f"{name} key fob, wipers, bulbs"
     desc = f"Which key fob battery, wiper, and bulb fit a {name}? Figures are from that year's owner's manual, plus NHTSA recalls."
     rows = []
     for key, label, value in v["fitment"]:
@@ -426,7 +488,10 @@ def vehicle_page(v, by_model):
         if key in fm:
             lead.append(f"<li><strong>{E(fm[key][0])}:</strong> {E(fm[key][1])}</li>")
     nhtsa = load_nhtsa(v)
-    problem_html, faqs_extra = problems_block(v, nhtsa, checked)
+    nhtsa_checked = checked
+    if nhtsa and nhtsa.get("retrieved"):
+        nhtsa_checked = human_date(nhtsa["retrieved"])
+    problem_html, faqs_extra = problems_block(v, nhtsa, nhtsa_checked)
     faqs = [
         (f"What battery does the {name} key fob take?",
          fm["key"][1] + " Match the remote you hold to the description, because some model years print two different cells."),
@@ -435,7 +500,7 @@ def vehicle_page(v, by_model):
         (f"Where do I find the tire size and the bulb chart for a {name}?",
          "Tire size and cold pressure are on the driver's door jamb label. The bulb types in the table on this page are taken from the owner's manual cited below, not from that label. If the manual lists more than one lamp package, match the row to the lamps on your vehicle."),
         (f"Where do I look up recalls on a {name}?",
-         "Go to https://www.nhtsa.gov/recalls and enter the VIN from the driver's door jamb. The campaigns listed on this page are what NHTSA's public recalls API returned for this model year on " + checked + "."),
+         "Go to https://www.nhtsa.gov/recalls and enter the VIN from the driver's door jamb. The campaigns listed on this page are what NHTSA's public recalls API returned for this model year on " + nhtsa_checked + "."),
     ]
     sibs = [o for o in by_model.get((v["make"], v["model"]), []) if o["year"] != v["year"]]
     sib_html = ""
@@ -458,9 +523,9 @@ def vehicle_page(v, by_model):
     srcs += f'<li>{ext_link("NHTSA recalls lookup by VIN", "https://www.nhtsa.gov/recalls")} (National Highway Traffic Safety Administration).</li>'
     if nhtsa:
         for g in nhtsa["groups"]:
-            srcs += f'<li>{ext_link("NHTSA recalls API: " + g["model"] + " " + v["year"], g["recalls"]["url"])} retrieved {checked}.</li>'
+            srcs += f'<li>{ext_link("NHTSA recalls API: " + g["model"] + " " + v["year"], g["recalls"]["url"])} retrieved {nhtsa_checked}.</li>'
             if g["complaints"].get("url"):
-                srcs += f'<li>{ext_link("NHTSA complaints API: " + g["model"] + " " + v["year"], g["complaints"]["url"])} retrieved {checked}.</li>'
+                srcs += f'<li>{ext_link("NHTSA complaints API: " + g["model"] + " " + v["year"], g["complaints"]["url"])} retrieved {nhtsa_checked}.</li>'
     note = f'<p class="note">{E(v["note"])}</p>' if v.get("note") else ""
     make_href = f"/cars/{slugify(v['make'])}/"
     model_href = f"/cars/{slugify(v['make'])}/{slugify(v['model'])}/"
@@ -593,8 +658,10 @@ def hubs():
         make_faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in make_faqs)
         make_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in make_faqs]}
+        extra_make = MAKE_EXTRA.get(make, "")
         body = f'''<h1>{E(make_title)}</h1>
 <p class="answer">{E(make)} model years we have checked against an owner's manual. Each year has its own page. Do not copy a part from one year onto another.</p>
+{extra_make}
 <ul class="cards">{"".join(blocks)}</ul>
 <p>Related: {part_anchors()} · <a href="{u('/cars/')}">All cars</a> · <a href="{u('/fitment/')}">How to read a fitment chart</a></p>
 <section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Which {E(make)} should I open?</h2>{make_faq_html}</section>'''
@@ -754,8 +821,19 @@ def fitment_pages():
         others = " · ".join(
             f'<a href="{u("/fitment/" + oslug + "/")}">{E(olabel)}</a>'
             for _, oslug, olabel, _ in PARTS if oslug != slug)
+        extra = ""
+        if slug == "key-fob-battery":
+            extra = key_fob_summary()
+        elif slug == "wiper-blades":
+            extra = ('<p>Use an inch length only when the manual prints one. Equinox lengths and part numbers change between 2020 and 2022. '
+                     'Ford rows show Motorcraft numbers with no inches. Many Honda, Toyota, Nissan, and Hyundai rows say the length was not printed. '
+                     f'The <a href="{u("/guides/wiper-blade-sizes-and-part-numbers/")}">wiper guide</a> explains how to shop each of those cases.</p>')
+        elif slug == "brake-lights":
+            extra = ('<p>A stop lamp is not always the bulb a chart calls Tail. The 2020 to 2025 Nissan Sentra books print W21/5W for the rear combination tail/stop lamp and W5W for a separate trunk-lid tail lamp. '
+                     'Open the year page and match the row name, not the word brake alone.</p>')
         body = f'''<h1>{E(part_title)}</h1>
 <p class="answer">{E(blurb)} Open the year page for the full chart and the manual link. A figure from one year is not a figure for the next year.</p>
+{extra}
 <section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Which {E(label.lower())} fits my car?</h2>{faq_html}</section>
 <ul>{"".join(lis)}</ul>
 <p>Related: {others} · <a href="{u('/fitment/')}">How to read these charts</a> · <a href="{u('/cars/')}">All cars</a> · <a href="{u('/')}">Use the year picker</a></p>'''
@@ -763,6 +841,134 @@ def fitment_pages():
                          f"Which {label.lower()} fits your car? Every line here is copied from that model year's owner's manual.",
                          body, [article_ld(part_title, path), faqld],
                          [("/", "Home"), ("/fitment/", "Part fit"), (path, label)], modified=latest(listed)))
+
+def key_fob_summary():
+    cells = {"CR2032": 0, "CR2450": 0, "CR1620": 0, "CR2025": 0}
+    two = 0
+    missing = 0
+    for v in VEHICLES:
+        text = fit_map(v)["key"][1]
+        found = [c for c in cells if c in text]
+        if not found:
+            missing += 1
+            continue
+        for c in found:
+            cells[c] += 1
+        if len(found) > 1:
+            two += 1
+    n = len(VEHICLES)
+    return (
+        f"<p>Counted from the {n} year pages on this site. "
+        f"CR2032 appears on {cells['CR2032']} pages, CR2450 on {cells['CR2450']}, "
+        f"CR1620 on {cells['CR1620']}, and CR2025 on {cells['CR2025']}. "
+        f"{two} pages print two different cells, usually a Ford keyhead remote plus a smart key, or a Honda master key plus a smart entry remote. "
+        f"{missing} pages say the manual text we searched did not print a CR number. "
+        f"A CR2450 is wider and thicker than a CR2032 and will not sit in a CR2032 slot. "
+        f"Read the <a href=\"{u('/guides/which-key-fob-battery/')}\">key fob guide</a>, then open the year page.</p>"
+    )
+
+def guides():
+    index_faqs = [
+        ("Which guide should I open first?",
+         "Open the key fob guide if you need a coin cell, the wiper guide if the manual printed a part number or no length, and the year page when you already know the car."),
+        ("Do the guides replace the year pages?",
+         "No. A guide explains how to read a chart. The year page quotes that year's owner's manual."),
+    ]
+    index_faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in index_faqs)
+    index_body = f'''<article class="prose"><h1>Fitment guides</h1>
+<p>These guides explain how to read a key fob cell, a wiper line, and a bulb chart. They use only figures already transcribed from owner's manuals on this site. They do not guess a part for a year we have not opened.</p>
+<ul>
+<li><a href="{u('/guides/which-key-fob-battery/')}">Which key fob battery fits this remote?</a></li>
+<li><a href="{u('/guides/wiper-blade-sizes-and-part-numbers/')}">Wiper sizes and Motorcraft part numbers</a></li>
+</ul>
+<p>The year picker is on the <a href="{u('/')}">home page</a>. Every copied line is also listed on the <a href="{u('/fitment/key-fob-battery/')}">key fob</a> and <a href="{u('/fitment/wiper-blades/')}">wiper</a> hubs.</p>
+<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">How to use these guides</h2>{index_faq_html}</section></article>'''
+    index_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in index_faqs]}
+    write("/guides/", page("/guides/", "Fitment guides",
+                           "Guides for reading a key fob cell, a wiper line, and a bulb chart from the owner's manual.",
+                           index_body, [article_ld("Fitment guides", "/guides/", modified="2026-12-29"), index_faq_ld],
+                           [("/", "Home"), ("/guides/", "Guides")], modified="2026-12-29"))
+
+    key_faqs = [
+        ("Is CR2032 the battery for every key fob?",
+         "No. On the year pages we have checked, CR2032 is common, but Ford Intelligent Access keys often print CR2450, some Honda master keys print CR1620, the 2019 Mazda CX-5 prints CR2025, and the 2025 Camry Hybrid prints CR2450."),
+        ("Can two remotes on the same car take different cells?",
+         "Yes. Several Ford books print CR2032 for an integrated keyhead transmitter and CR2450 for an Intelligent Access key. The 2018 to 2020 Civic sedan books print CR1620 for a master key with a remote and CR2032 for the smart entry remote."),
+        ("Where is the cell printed?",
+         "In the owner's manual chapter on the remote or the key. The year page quotes that line and links the book."),
+    ]
+    key_faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in key_faqs)
+    key_body = f'''<article class="prose wide"><p class="byline">By {BRAND} editorial team</p><h1>Which key fob battery fits this remote?</h1>
+<p class="sub">Checked 29 Dec 2026</p>
+<p>A key fob battery is a coin cell with a CR number stamped on the metal. CR2032 is 20 mm across and 3.2 mm thick. CR2450 is 24.5 mm across and 5.0 mm thick. CR2025 is the same diameter as CR2032 and thinner. CR1620 is smaller again. Dropping the wrong diameter into a fob is a common mistake, and it is avoidable if you read the line in that year's owner's manual before you open the case.</p>
+<p>This guide uses only cells printed in manuals already transcribed on Which Car Fit. It does not guess a cell for a year we have not opened. Start with the year picker or the <a href="{u('/fitment/key-fob-battery/')}">key fob battery list</a>, then come back here if the book names two remotes.</p>
+{key_fob_summary()}
+<h2>Read the remote in your hand, not just the model name</h2>
+<p>Several Ford books print two cells on the same page. The 2018, 2020, and 2022 F-150 manuals print a CR2032 for an integrated keyhead transmitter and a CR2450 for an Intelligent Access key. The 2020 Escape, 2020 Expedition, and 2020 F-150 follow that split. The 2020 Mustang book prints one CR2450. If you buy an F-150 battery without looking at the fob, you can buy the cell for the other remote.</p>
+<p>Honda does the same split with different numbers. The 2018, 2019, and 2020 Civic sedan books print CR1620 for master keys with a remote transmitter and CR2032 for the smart entry remote, and they mark each one as not available on all models. The 2020 CR-V book prints CR1620 for a master key with a remote and CR2032 for the keyless remote. The 2023, 2024, and 2025 CR-V books print CR2032 only. A 2021 CR-V manual was not opened, so this site does not assign either chart to 2021.</p>
+<p>Toyota is not uniform either. The 2019 through 2024 Camry books print CR2032. The 2025 Camry Hybrid book prints CR2450. The 2020 through 2022 gas Corolla books print CR2032. The 2023 and 2024 gas Corolla books split the key: CR2032 without a smart key system, CR2450 with one. The 2025 Corolla Hybrid book prints CR2032.</p>
+<h2>Cells that show up on this site</h2>
+<div class="tablewrap"><table class="list"><thead><tr><th scope="col">Cell</th><th scope="col">Where the manuals print it</th><th scope="col">Watch out</th></tr></thead><tbody>
+<tr><td>CR2032</td><td>Most Chevrolet, GMC, Nissan, and Hyundai year pages we checked. Toyota RAV4 2019 to 2025. Tesla Model Y accessory fob. 2020 to 2022 Mazda CX-5. 2020 to 2025 Nissan Sentra.</td><td>Common is not universal. Confirm the year page.</td></tr>
+<tr><td>CR2450</td><td>Ford Intelligent Access keys on several trucks and SUVs. 2020 Mustang. Jeep Wrangler years on this site. Ram 1500 years on this site. 2025 Camry Hybrid. 2024 Grand Highlander. 2024 Corolla Cross Hybrid.</td><td>Thicker and wider than CR2032. It will not sit in a CR2032 tray.</td></tr>
+<tr><td>CR1620</td><td>2018, 2019, and 2020 Civic sedan master key with a remote. 2020 CR-V master key with a remote.</td><td>Easy to confuse with the CR2032 in the other remote.</td></tr>
+<tr><td>CR2025</td><td>2019 Mazda CX-5 key transmitter.</td><td>The 2020 CX-5 book prints CR2032 instead. Do not carry 2019 forward.</td></tr>
+</tbody></table></div>
+<p>The 2019 Ford Edge, 2020 Fusion, and 2023 Ranger pages say the US manuals print a coin-type 3 volt lithium battery and do not print the CR number. Those pages tell you to open the remote chapter before you buy a cell. A CR2032 because Fords use CR2032 would be a guess, and the 2020 Edge book already shows why: it prints CR2450 for the Intelligent Access key.</p>
+<h2>How to find the line in the book</h2>
+<p>Open the owner's manual for the model year on the registration, not the year you bought the car used. Search the PDF for battery together with remote, transmitter, or intelligent access. Ford often puts the line in Keys and Remote Controls. Honda uses Remote Transmitter Care. Toyota uses the electronic key or wireless remote chapter. GM books usually say to replace the remote battery with a CR2032, or equivalent. Nissan Sentra books print CR2032 for the Intelligent Key. Hyundai books we opened do too.</p>
+<p>Tesla is a different layout. The Model Y manuals on this site say the accessory key fob takes a CR2032, positive side up. The key card section does not print a coin cell. A phone key uses the phone. If you only have a card or a phone, there is no fob cell to buy.</p>
+<p>Worked example. You have a 2023 gas Corolla with a smart key. The 2023 book prints CR2450 for that system. The 2020 Corolla book prints CR2032. The 2025 Corolla Hybrid book prints CR2032. Three Toyota books, three answers. The <a href="{u('/cars/toyota/corolla/2023/')}">2023 Corolla page</a> is the one that matches the car.</p>
+<p>Second example. You have a 2019 CX-5. The book prints CR2025. A 2020 CX-5 book prints CR2032. Open the <a href="{u('/cars/mazda/cx-5/2019/')}">2019 CX-5 page</a> rather than the later year.</p>
+<p>The year page quotes the cell. It does not walk you through prying the fob apart. If the fob still fails after a fresh cell of the printed type, the next check is the spare remote, then a dealer or a locksmith, not a different CR number. Manuals often say or equivalent. Stay with the CR number the book prints.</p>
+<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions readers actually ask</h2>{key_faq_html}</section>
+<p>Related: <a href="{u('/guides/')}">All guides</a> · <a href="{u('/fitment/key-fob-battery/')}">Key fob battery list</a> · <a href="{u('/cars/')}">All cars</a></p>
+</article>'''
+    key_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in key_faqs]}
+    write("/guides/which-key-fob-battery/", page("/guides/which-key-fob-battery/",
+        "Which key fob battery fits?",
+        "CR2032, CR2450, CR1620, and CR2025 from the owner's manuals already transcribed on this site.",
+        key_body, [article_ld("Which key fob battery fits this remote?", "/guides/which-key-fob-battery/",
+                              published="2026-12-29", modified="2026-12-29"), key_faq_ld],
+        [("/", "Home"), ("/guides/", "Guides"), ("/guides/which-key-fob-battery/", "Key fob battery")],
+        modified="2026-12-29"))
+
+    wiper_faqs = [
+        ("Can I use a wiper length from a parts website if the manual is silent?",
+         "Not on this site. If the manual does not print an inch length, the year page says so. Measure the old blade or use the VIN at a parts counter."),
+        ("Why do Ford pages show WW numbers instead of inches?",
+         "The Ford manuals we opened print Motorcraft part numbers and do not print the inches next to them. We do not convert a WW number into a length."),
+        ("Did the Equinox wiper length change?",
+         "Yes. The 2020 book prints 23.6, 17.7, and 11.8 inches. The 2021 and 2022 books print 24, 18, and 12. The 2022 driver part changes to 84566977."),
+    ]
+    wiper_faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in wiper_faqs)
+    wiper_body = f'''<article class="prose wide"><p class="byline">By {BRAND} editorial team</p><h1>Wiper sizes and Motorcraft part numbers</h1>
+<p class="sub">Checked 29 Dec 2026</p>
+<p>A wiper lookup fails in three different ways, and the owner's manual tells you which one you have. Some books print inches. Some print a manufacturer part number and no inches. Some describe how to change the blade and print neither. This site copies only what that year's book prints. It does not fill a blank from a neighboring year or from a parts catalog.</p>
+<h2>When the book prints inches</h2>
+<p>Chevrolet books on this site often print a length and a GM part. The 2020 Equinox book prints driver 60 cm (23.6 in), part 84574893, passenger 45.0 cm (17.7 in), part 84574892, and rear 30.0 cm (11.8 in), part 84215609. The 2021 book keeps those centimeter lengths and those part numbers, and prints the inch side as 24, 18, and 12. The 2022 book keeps 24, 18, and 12, changes the driver part to 84566977, and changes the rear part to 85118765. Those three years are not one chart.</p>
+<p>The 2020 Malibu book prints driver 650 mm (25.6 in), part 23353586, and passenger 450 mm (17.7 in), part 23353587, and no rear wiper. The 2020 and 2021 Silverado 1500 books print 21.7 inches on both front sides. The 2020 Tahoe book prints 21.7 inches front and 13.0 inches rear. The 2021 and 2022 Tahoe books print 22 inches front and 12 inches rear. Tesla Model Y books print driver 26 inches (650 mm) and passenger 20 inches (500 mm), and they do not print a rear length.</p>
+<h2>When the book prints a Motorcraft number</h2>
+<p>Ford manuals on this site print WW numbers and do not print inches. The F-150 windshield number is WW-2242 or WW-2247 in the 2018 book, WW-2248 in 2020, and WW-2208 in 2022. The 2018 book does not say which of the two 2018 tables belongs to which cab. Escape, Edge, Mustang, Expedition, Ranger, E-Series, Police Interceptor Utility, and the 2020 Nautilus each have their own WW numbers on the year pages. A WW number is useful at a Ford parts counter. It is not an inch length.</p>
+<h2>When the book prints neither</h2>
+<p>The Honda Civic sedan books for 2018, 2019, and 2020 describe changing the wiper blade rubber and do not print a driver or passenger inch length. The CR-V books we opened do the same. Toyota RAV4, Camry, and Corolla books we opened describe insert replacement and do not print inches. Nissan Sentra, Altima, and Rogue wiper sections we opened do not print a length. Several Hyundai and Mazda books show a replacement procedure and no length. Jeep and Ram books on this site do the same.</p>
+<p>In that case the honest line is that the length was not printed. Measure the blade already on the arm, or give the VIN to a parts counter. A length from a different year of the same model is not a substitute, because some models do change length between years, as the Equinox and Tahoe books show.</p>
+<h2>Rear blades</h2>
+<p>A sedan manual often has no rear wiper. The Civic and Sentra sedan books on this site do not print a rear length. An SUV or hatch may have a rear blade even when the book does not print the inches. Ford books sometimes print a rear Motorcraft number, such as WW-1112 on the 2020 and 2022 Escape. Copy the rear line only when the manual prints one.</p>
+<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Wiper questions</h2>{wiper_faq_html}</section>
+<p>Related: <a href="{u('/guides/')}">All guides</a> · <a href="{u('/fitment/wiper-blades/')}">Wiper blade list</a> · <a href="{u('/cars/chevrolet/equinox/')}">Equinox years</a> · <a href="{u('/cars/')}">All cars</a></p>
+</article>'''
+    wiper_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in wiper_faqs]}
+    write("/guides/wiper-blade-sizes-and-part-numbers/", page("/guides/wiper-blade-sizes-and-part-numbers/",
+        "Wiper sizes and part numbers",
+        "When an owner's manual prints wiper inches, a Motorcraft number, or no length at all.",
+        wiper_body, [article_ld("Wiper sizes and Motorcraft part numbers", "/guides/wiper-blade-sizes-and-part-numbers/",
+                               published="2026-12-29", modified="2026-12-29"), wiper_faq_ld],
+        [("/", "Home"), ("/guides/", "Guides"), ("/guides/wiper-blade-sizes-and-part-numbers/", "Wiper sizes")],
+        modified="2026-12-29"))
 
 def home(catalog):
     makes = []
@@ -788,6 +994,7 @@ def home(catalog):
 </section>
 <h2>Cars by make</h2><ul class="cards">{"".join(cards)}</ul>
 <h2>Look up by part</h2><ul class="cols">{part_links}</ul>
+<h2>Guides</h2><p>If you already know the part, open a guide. The <a href="{u('/guides/which-key-fob-battery/')}">key fob guide</a> covers CR2032, CR2450, CR1620, and CR2025 with named year pages. The <a href="{u('/guides/wiper-blade-sizes-and-part-numbers/')}">wiper guide</a> separates inch lengths from WW numbers.</p>
 <h2>How a page is built</h2><p>We open that year's owner's manual and copy the key fob cell, the wiper part or length, and the bulb chart, with the manual linked on the page. Recalls and complaint counts come from NHTSA's public API for that model year. If the manual does not print a figure, the page says so. <a href="{u('/methodology/')}">Sources and methods</a>.</p>
 <section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Which part fits my car?</h2>
 <details><summary>Which key fob battery fits my car?</summary><p>Choose the make, model, and year in the picker above. The year page quotes the cell the owner's manual prints. Some cars have two remotes and two different cells.</p></details>
@@ -847,9 +1054,13 @@ def static_pages():
     simple("/about/", f"About {BRAND}", "What Which Car Fit is and how the vehicle pages are checked.",
            f"About {BRAND}", f'''
 <p>{BRAND} answers a narrow question: for this make, model, and year, what key fob battery, wiper part, and bulb types does the owner's manual print, and what has NHTSA published?</p>
-<h2>What we cover</h2><p>High volume models sold in the United States, one page per model year whose manual we have opened. We add a year when that year's book has been read. We do not fill a year with a neighboring year's chart.</p>
-<h2>Independence</h2><p>{BRAND} is not affiliated with, endorsed by, or sponsored by any car maker or parts seller. Make and model names are used only to identify the vehicle.</p>
-<p>See <a href="{u('/methodology/')}">sources and methods</a> or <a href="{u('/contact/')}">send a correction</a>.</p>''')
+<h2>Who the pages are for</h2><p>The typical reader is replacing a dead fob battery, buying wipers, or matching a burned out lamp without guessing from a neighbor's car. Used car shoppers use the same pages to see whether a later book dropped a halogen row and sent the lamp to the dealer. The site is not a substitute for the book in the glove box. Lamp packages change by trim.</p>
+<h2>What we cover</h2><p>High volume models sold in the United States, one page per model year whose manual we have opened. We add a year when that year's book has been read. We do not fill a year with a neighboring year's chart. Some years share a chart. The 2019 through 2024 Camry books we opened print one exterior bulb table and a CR2032 key, so those years live on the 2023 Camry page rather than as six copies. The 2025 Camry Hybrid book is a different car, with a CR2450, and it has its own page.</p>
+<h2>How a fact gets on a page</h2><p>Research starts with the manufacturer's owner's manual for that model year, linked on the year page. We copy the cell, the wiper line, and the bulb rows, including footnotes that send a lamp to the dealer. If the book lists halogen and LED packages, both stay on the page. If the manual does not print a figure, we do not borrow one from a parts counter, a forum, or another year. NHTSA's public recalls and complaints APIs supply the campaign list and the complaint count. A complaint is an owner report, not a finding that a defect exists. The VIN lookup at nhtsa.gov/recalls is the check for one specific car.</p>
+<h2>What we leave out</h2><p>We do not print step by step repair procedures. We do not turn a Motorcraft part number into an inch length unless the book prints the inches. We do not use another website's bulb chart as the source. Guides that explain how to read a chart start at the <a href="{u('/guides/')}">guides index</a>.</p>
+<h2>Independence</h2><p>{BRAND} is not affiliated with, endorsed by, or sponsored by any car maker or parts seller. Make and model names are used only to identify the vehicle. We do not display car maker logos.</p>
+<p>See <a href="{u('/methodology/')}">sources and methods</a> or <a href="{u('/contact/')}">send a correction</a>.</p>''',
+           modified="2026-12-29")
     simple("/methodology/", f"Sources and methods | {BRAND}",
            "Where Which Car Fit's battery, wiper, bulb, and recall facts come from.",
            "Sources and methods", f'''
@@ -862,15 +1073,17 @@ def static_pages():
            "Image policy", f'''
 <p>Last updated 19 Nov 2026.</p>
 <h2>Graphics</h2><p>The mark in the header and the sharing image are original drawings of a key. They are not photos of a vehicle and they are not a car maker's logo.</p>
-<h2>Photos</h2><p>Some hub pages show one realistic, news style photograph. Those images are AI generated. They are atmospheric and unbadged. They are not factory photos, owner photos, or a claim about a specific trim. Every photograph on the site links back to this page and is labelled as AI generated in its caption.</p>
+<h2>Photos</h2><p>Some hub pages show one realistic, news style photograph. Those images are AI generated. They are atmospheric and unbadged. They are not factory photos, owner photos, or a claim about a specific trim. Every photograph on the site links back to this page.</p>
 <h2>Names</h2><p>Make and model names appear in plain text so you can tell which vehicle a page describes. We do not display car maker logos, and the names do not imply affiliation.</p>
 <h2>Questions</h2><p>If you believe an image uses your work, see the <a href="{u('/copyright/')}">copyright policy</a> or <a href="{u('/contact/')}">contact us</a>.</p>''',
            "Image policy", modified="2026-11-19")
     simple("/contact/", f"Contact {BRAND}", "Email Which Car Fit a correction or a question.",
            "Contact us", f'''
 <p>Questions and corrections go to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
-<h2>Corrections</h2><p>Send the page address, the line that looks wrong, and a link to the owner's manual or the NHTSA campaign that shows it. We change the checked date when we re verify a fact.</p>
-<p class="note">The address above is the inbox for this site. See the <a href="{u('/privacy/')}">privacy policy</a> for what we do with a message.</p>''', "Contact")
+<h2>Corrections</h2><p>Send the page address, the line that looks wrong, and a link to the owner's manual or the NHTSA campaign that shows it. We change the checked date when we re verify a fact. A useful correction names the model year and the remote or lamp package, because two trims of the same year can take different parts.</p>
+<h2>What we can answer</h2><p>We can say what a cited owner's manual prints, and what NHTSA's public API returned for a model year. We cannot diagnose a car, sell a part, or confirm an open recall on one VIN. For a specific car, use the VIN lookup at nhtsa.gov/recalls.</p>
+<p class="note">The address above is the inbox for this site. See the <a href="{u('/privacy/')}">privacy policy</a> for what we do with a message.</p>''', "Contact",
+           modified="2026-12-29")
     D = PUBLISHED_H
     legal = {
         "/terms/": ("Terms of Use", f'''<p>Last updated {D}. These terms govern your use of whichcarfit.com ("{BRAND}", "we", "us"). {BRAND} is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company. By using the site you agree to these terms.</p>
@@ -989,6 +1202,9 @@ def extras(catalog):
              "Independent. Not affiliated with any car maker. Confirm parts on the vehicle and in the manual.",
              "",
              "## Guides",
+             f"- [Fitment guides]({url('/guides/')})",
+             f"- [Which key fob battery fits]({url('/guides/which-key-fob-battery/')})",
+             f"- [Wiper sizes and part numbers]({url('/guides/wiper-blade-sizes-and-part-numbers/')})",
              f"- [How to read a fitment chart]({url('/fitment/')})",
              f"- [Key fob battery]({url('/fitment/key-fob-battery/')})",
              f"- [Wiper blades]({url('/fitment/wiper-blades/')})",
@@ -1018,6 +1234,7 @@ def main():
         vehicle_page(v, by_model)
     hubs()
     fitment_pages()
+    guides()
     catalog = [{"make": v["make"], "model": v["model"], "year": v["year"], "url": vpath(v)} for v in VEHICLES]
     home(catalog)
     static_pages()

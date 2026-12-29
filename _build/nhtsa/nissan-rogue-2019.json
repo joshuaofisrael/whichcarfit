@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "nissan",
@@ -30,11 +30,11 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=ROGUE&modelYear=2019",
-    "count": 340,
+    "count": 342,
     "top": [
      [
       "SERVICE BRAKES",
-      126
+      127
      ],
      [
       "FORWARD COLLISION AVOIDANCE",
@@ -46,7 +46,7 @@
      ],
      [
       "UNKNOWN OR OTHER",
-      57
+      58
      ],
      [
       "POWER TRAIN",

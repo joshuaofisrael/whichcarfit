@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "nissan",
@@ -48,27 +48,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=ROGUE&modelYear=2023",
-    "count": 780,
+    "count": 817,
     "top": [
      [
       "ENGINE",
-      316
+      333
      ],
      [
       "UNKNOWN OR OTHER",
-      155
+      160
      ],
      [
       "ENGINE AND ENGINE COOLING",
-      126
+      130
      ],
      [
       "FUEL/PROPULSION SYSTEM",
-      100
+      102
      ],
      [
       "POWER TRAIN",
-      91
+      100
      ]
     ]
    }

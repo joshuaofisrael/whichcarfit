@@ -206,16 +206,16 @@ WAVE2 = [
     ],
     note=""),
     V("Nissan", "Sentra", 2020, [('nissan', 'SENTRA')], [
-        ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
-        ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
+        ("key", "Key fob battery", "Battery Replacement: recommended battery CR2032, or equivalent, for the Intelligent Key."),
+        ("wiper", "Front wiper", "The windshield wiper section describes replacing the blades. It does not print a driver or passenger inch length or a Nissan part number."),
         ("rear", "Rear wiper", "An inch length is not printed in the wiper section we read."),
-        ("head", "Headlight", "Low: H11. High/Daytime running (Canada only): H9. Front fog light (Type A) (If so equipped): H8."),
-        ("brake", "Brake light", "Tail: W5W."),
-        ("turn", "Turn signal", "Turn/Park: 3457NAK. Turn: WY21W."),
+        ("head", "Headlight", "Headlight assembly Type A (if so equipped): low beam 55 W, bulb H11; high/daytime running (Canada only) 65 W, bulb H9. Type B and Type C mark the low and high beams with a dash, and the chart says to see a NISSAN dealer for a dashed row. Front fog light Type A: 35 W, bulb H8. Front fog light Type B is dashed."),
+        ("brake", "Brake light", "Rear combination light, tail/stop/side marker: 21/5 W, bulb W21/5W. Trunk lid tail lamp: 5 W, bulb W5W. High-mounted stop light rows are dashed for dealer replacement. The stop lamp is the W21/5W bulb, not the W5W trunk-lid tail lamp."),
+        ("turn", "Turn signal", "Type A turn/park: 27/7 W, bulb 3457NAK. Type B turn/park: 27/7 W, bulb 3457NAK. Type C turn/park is dashed. Rear turn: 21 W, bulb WY21W. Trunk lid back-up: 16 W, bulb W16W."),
     ], [
-        ("2020 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2020/2020-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2020", "Remote battery CR2032. Exterior light chart in the do it yourself chapter."),
+        ("2020 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2020/2020-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2020", "Remote battery CR2032. Exterior and Interior Lights chart, do-it-yourself page 8-27: Type A low beam H11, high beam H9, turn/park 3457NAK, rear combination tail/stop W21/5W, trunk-lid tail W5W, back-up W16W. Re-read 29 Dec 2026."),
     ],
-    note=""),
+    note="The 2020 chart is not the 2021 chart. The 2020 book still prints an H8 fog bulb on Type A and a Type B turn/park row of 3457NAK. Later books dash more of those rows. The stop lamp on every 2020 to 2025 Sentra chart we opened is W21/5W."),
     V("Nissan", "Rogue", 2021, [('nissan', 'ROGUE')], [
         ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
         ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
@@ -239,16 +239,16 @@ WAVE2 = [
     ],
     note=""),
     V("Nissan", "Sentra", 2021, [('nissan', 'SENTRA')], [
-        ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
-        ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
+        ("key", "Key fob battery", "Battery Replacement: recommended battery CR2032, or equivalent, for the Intelligent Key."),
+        ("wiper", "Front wiper", "Windshield wiper blades, page 8-17: a replacement procedure. No driver or passenger inch length or Nissan part number is printed."),
         ("rear", "Rear wiper", "An inch length is not printed in the wiper section we read."),
-        ("head", "Headlight", "Low: H11. High/Daytime running (Canada only): H9."),
-        ("brake", "Brake light", "Tail: W5W."),
-        ("turn", "Turn signal", "Turn/Park: 3457NAK. Turn: 3457NAK. Turn: WY21W."),
+        ("head", "Headlight", "Headlight assembly Type A (if so equipped): low beam 55 W, bulb H11; high/daytime running (Canada only) 65 W, bulb H9. Type B and Type C mark low, high, and daytime running with a dash, meaning a NISSAN dealer replaces that assembly. Front fog light is dashed."),
+        ("brake", "Brake light", "Rear combination light, tail/stop/side marker: 21/5 W, bulb W21/5W. Trunk lid tail lamp: 5 W, bulb W5W. High-mounted stop light is dashed for dealer replacement. The stop lamp is the W21/5W bulb, not the W5W trunk-lid tail lamp."),
+        ("turn", "Turn signal", "Type A turn/park: 27/7 W, bulb 3457NAK. Type B turn: 27/7 W, bulb 3457NAK. Type C turn/park is dashed. Rear turn: 21 W, bulb WY21W. Trunk lid back-up: 16 W, bulb W16W."),
     ], [
-        ("2021 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2021/2021-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2021", "Remote battery CR2032. Exterior light chart in the do it yourself chapter."),
+        ("2021 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2021/2021-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2021", "Remote battery CR2032. Exterior and Interior Lights chart, page 8-26: Type A H11 and H9, turn 3457NAK, rear combination tail/stop W21/5W, trunk-lid tail W5W, back-up W16W. Type C is still on this chart. Re-read 29 Dec 2026."),
     ],
-    note="The 2022, 2023, 2024, and 2025 Sentra transcriptions on this site repeat this chart: CR2032, low beam H11, high beam H9 on the Canada daytime running row, tail W5W, turn and park 3457NAK, and turn WY21W. Those four URLs were removed from the sitemap on 20 Nov 2026 so the chart is not published five times. The 2020 Sentra page is a different chart and stays separate."),
+    note="Re-read 29 Dec 2026. The earlier transcription listed the brake light as Tail W5W. The chart prints that W5W on the trunk-lid tail lamp. The tail/stop/side marker row is W21/5W. The 2022 and 2023 charts match this 2021 chart. The 2024 and 2025 charts drop Type C."),
     V("Nissan", "Rogue", 2022, [('nissan', 'ROGUE')], [
         ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
         ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
@@ -272,16 +272,16 @@ WAVE2 = [
     ],
     note=""),
     V("Nissan", "Sentra", 2022, [('nissan', 'SENTRA')], [
-        ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
-        ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
+        ("key", "Key fob battery", "Battery Replacement: recommended battery CR2032, or equivalent, for the Intelligent Key."),
+        ("wiper", "Front wiper", "The windshield wiper section describes replacing the blades. It does not print a driver or passenger inch length or a Nissan part number."),
         ("rear", "Rear wiper", "An inch length is not printed in the wiper section we read."),
-        ("head", "Headlight", "Low: H11. High/Daytime running (Canada only): H9."),
-        ("brake", "Brake light", "Tail: W5W."),
-        ("turn", "Turn signal", "Turn/Park: 3457NAK. Turn: 3457NAK. Turn: WY21W."),
+        ("head", "Headlight", "Headlight assembly Type A (if so equipped): low beam 55 W, bulb H11; high/daytime running (Canada only) 65 W, bulb H9. Type B and Type C mark low, high, and daytime running with a dash. Front fog light is dashed."),
+        ("brake", "Brake light", "Rear combination light, tail/stop/side marker: 21/5 W, bulb W21/5W. Trunk lid tail lamp: 5 W, bulb W5W. High-mounted stop light is dashed. The stop lamp is W21/5W, not the W5W trunk-lid tail lamp."),
+        ("turn", "Turn signal", "Type A turn/park: 27/7 W, bulb 3457NAK. Type B turn: 27/7 W, bulb 3457NAK. Type C turn/park is dashed. Rear turn: 21 W, bulb WY21W. Trunk lid back-up: 16 W, bulb W16W."),
     ], [
-        ("2022 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2022/2022-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2022", "Remote battery CR2032. Exterior light chart in the do it yourself chapter."),
+        ("2022 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2022/2022-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2022", "Remote battery CR2032. Exterior and Interior Lights chart, page 8-26. Same Type A, Type B, and Type C rows as the 2021 book, including W21/5W for the tail/stop lamp. Re-read 29 Dec 2026."),
     ],
-    note=""),
+    note="Re-read 29 Dec 2026 against the Nissan PDF. The bulb chart matches the 2021 book, including Type C. NHTSA campaigns for 2022 are not the 2021 list, so this year keeps its own page."),
     V("Nissan", "Rogue", 2023, [('nissan', 'ROGUE')], [
         ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
         ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
@@ -305,16 +305,16 @@ WAVE2 = [
     ],
     note=""),
     V("Nissan", "Sentra", 2023, [('nissan', 'SENTRA')], [
-        ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
-        ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
+        ("key", "Key fob battery", "Battery Replacement: recommended battery CR2032, or equivalent, for the Intelligent Key."),
+        ("wiper", "Front wiper", "The windshield wiper section describes replacing the blades. It does not print a driver or passenger inch length or a Nissan part number."),
         ("rear", "Rear wiper", "An inch length is not printed in the wiper section we read."),
-        ("head", "Headlight", "Low: H11. High/Daytime running (Canada only): H9."),
-        ("brake", "Brake light", "Tail: W5W."),
-        ("turn", "Turn signal", "Turn/Park: 3457NAK. Turn: 3457NAK. Turn: WY21W."),
+        ("head", "Headlight", "Headlight assembly Type A (if so equipped): low beam 55 W, bulb H11; high/daytime running (Canada only) 65 W, bulb H9. Type B and Type C mark low, high, and daytime running with a dash. Front fog light is dashed."),
+        ("brake", "Brake light", "Rear combination light, tail/stop/side marker: 21/5 W, bulb W21/5W. Trunk lid tail lamp: 5 W, bulb W5W. High-mounted stop light is dashed. The stop lamp is W21/5W, not the W5W trunk-lid tail lamp."),
+        ("turn", "Turn signal", "Type A turn/park: 27/7 W, bulb 3457NAK. Type B turn: 27/7 W, bulb 3457NAK. Type C turn/park is dashed. Rear turn: 21 W, bulb WY21W. Trunk lid back-up: 16 W, bulb W16W."),
     ], [
-        ("2023 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2023/2023-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2023", "Remote battery CR2032. Exterior light chart in the do it yourself chapter."),
+        ("2023 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2023/2023-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2023", "Remote battery CR2032. Exterior and Interior Lights chart, page 8-26. Type C is still printed. Tail/stop W21/5W. Re-read 29 Dec 2026."),
     ],
-    note=""),
+    note="Re-read 29 Dec 2026. The chart matches 2021 and 2022, including Type C. Keep this page for the 2023 NHTSA list, not because the bulb rows changed."),
     V("Nissan", "Rogue", 2024, [('nissan', 'ROGUE')], [
         ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
         ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
@@ -338,16 +338,16 @@ WAVE2 = [
     ],
     note=""),
     V("Nissan", "Sentra", 2024, [('nissan', 'SENTRA')], [
-        ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
-        ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
+        ("key", "Key fob battery", "Battery Replacement, page 8-23: recommended battery CR2032, or equivalent, for the Intelligent Key."),
+        ("wiper", "Front wiper", "Windshield wiper blades, page 8-18: a replacement procedure. No driver or passenger inch length or Nissan part number is printed."),
         ("rear", "Rear wiper", "An inch length is not printed in the wiper section we read."),
-        ("head", "Headlight", "Low: H11. High/Daytime running (Canada only): H9."),
-        ("brake", "Brake light", "Tail: W5W."),
-        ("turn", "Turn signal", "Turn/Park: 3457NAK. Turn: 3457NAK. Turn: WY21W."),
+        ("head", "Headlight", "Headlight assembly Type A (if so equipped): low beam 55 W, bulb H11; high/daytime running (Canada only) 65 W, bulb H9. Type B marks low, high, and daytime running with a dash. This chart does not print a Type C headlight assembly. Front fog and door-mirror turn rows are dashed."),
+        ("brake", "Brake light", "Rear combination lights, tail/stop/side marker: 21/5 W, bulb W21/5W. Trunk lid tail lamp: 5 W, bulb W5W. High-mounted stop light is dashed. The stop lamp is W21/5W, not the W5W trunk-lid tail lamp."),
+        ("turn", "Turn signal", "Type A turn/park: 27/7 W, bulb 3457NAK. Type B turn: 27/7 W, bulb 3457NAK. Rear turn: 21 W, bulb WY21W. Trunk lid back-up: 16 W, bulb W16W."),
     ], [
-        ("2024 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2024/2024-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2024", "Remote battery CR2032. Exterior light chart in the do it yourself chapter."),
+        ("2024 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2024/2024-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2024", "Remote battery CR2032, page 8-23. Exterior and Interior Lights chart, page 8-27. Type C is gone. Tail/stop W21/5W. Re-read 29 Dec 2026."),
     ],
-    note=""),
+    note="Re-read 29 Dec 2026. The 2024 chart drops the Type C headlight assembly that the 2021 to 2023 books still print. The stop lamp stays W21/5W. NHTSA campaigns are year-specific, so this page is not folded into 2021."),
     V("Nissan", "Rogue", 2025, [('nissan', 'ROGUE')], [
         ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
         ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
@@ -371,16 +371,16 @@ WAVE2 = [
     ],
     note=""),
     V("Nissan", "Sentra", 2025, [('nissan', 'SENTRA')], [
-        ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
-        ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
+        ("key", "Key fob battery", "Battery Replacement: recommended battery CR2032, or equivalent, for the Intelligent Key."),
+        ("wiper", "Front wiper", "The windshield wiper section describes replacing the blades. It does not print a driver or passenger inch length or a Nissan part number."),
         ("rear", "Rear wiper", "An inch length is not printed in the wiper section we read."),
-        ("head", "Headlight", "Low: H11. High/Daytime running (Canada only): H9."),
-        ("brake", "Brake light", "Tail: W5W."),
-        ("turn", "Turn signal", "Turn/Park: 3457NAK. Turn: 3457NAK. Turn: WY21W."),
+        ("head", "Headlight", "Headlight assembly Type A (if so equipped): low beam 55 W, bulb H11; high/daytime running (Canada only) 65 W, bulb H9. Type B marks low, high, and daytime running with a dash. This chart does not print a Type C headlight assembly."),
+        ("brake", "Brake light", "Rear combination lights, tail/stop/side marker: 21/5 W, bulb W21/5W. Trunk lid tail lamps: 5 W, bulb W5W. High-mounted stop light is dashed. License plate lights print 5 W with no bulb number. The stop lamp is W21/5W, not the W5W trunk-lid tail lamp."),
+        ("turn", "Turn signal", "Type A turn/park: 27/7 W, bulb 3457NAK. Type B turn: 27/7 W, bulb 3457NAK. Rear turn: 21 W, bulb WY21W. Trunk lid back-up: 16 W, bulb W16W."),
     ], [
-        ("2025 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2025/2025-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2025", "Remote battery CR2032. Exterior light chart in the do it yourself chapter."),
+        ("2025 Nissan Sentra Owner's Manual", "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2025/2025-nissan-sentra-owner-manual.pdf", "Nissan North America, Inc.", "2025", "Remote battery CR2032. Exterior and Interior Lights chart, page 475 of the 2025 book. Type C is absent. Tail/stop W21/5W. License plate lights 5 W with no bulb number. Re-read 29 Dec 2026."),
     ],
-    note=""),
+    note="Re-read 29 Dec 2026. The 2025 chart matches the 2024 Type A and Type B split and still prints W21/5W for the tail/stop lamp. License plate lights print 5 W and no bulb number."),
     V("Hyundai", "Tucson", 2020, [('hyundai', 'TUCSON')], [
         ("key", "Key fob battery", "The owner's manual says to replace the remote battery with a CR2032, or equivalent."),
         ("wiper", "Front wiper", "An inch length is not printed in the wiper section we read."),
@@ -807,3 +807,9 @@ for _v in WAVE2:
         _v["seo_title"] = "2020 Malibu wipers are 25.6 and 17.7"
     if _v["make"] == "Nissan" and _v["model"] == "Sentra" and _v["year"] == "2021":
         _v["modified"] = "2026-11-20"
+
+for _v in WAVE2:
+    if _v["make"] == "Nissan" and _v["model"] == "Sentra" and _v["year"] in ("2020", "2021", "2022", "2023", "2024", "2025"):
+        _v["modified"] = "2026-12-29"
+        _v["checked_h"] = "29 Dec 2026"
+        _v["seo_title"] = _v["year"] + " Sentra stop lamp is W21/5W"

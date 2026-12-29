@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "chevrolet",
@@ -84,27 +84,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=chevrolet&model=SILVERADO+1500&modelYear=2020",
-    "count": 755,
+    "count": 778,
     "top": [
      [
       "ENGINE",
-      252
+      264
      ],
      [
       "POWER TRAIN",
-      240
+      247
      ],
      [
       "ELECTRICAL SYSTEM",
-      118
+      121
      ],
      [
       "SERVICE BRAKES",
-      116
+      119
      ],
      [
       "UNKNOWN OR OTHER",
-      78
+      80
      ]
     ]
    }

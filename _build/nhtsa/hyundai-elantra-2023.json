@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "hyundai",
@@ -24,7 +24,7 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=hyundai&model=ELANTRA&modelYear=2023",
-    "count": 104,
+    "count": 105,
     "top": [
      [
       "ELECTRICAL SYSTEM",
@@ -36,7 +36,7 @@
      ],
      [
       "ENGINE",
-      20
+      21
      ],
      [
       "FORWARD COLLISION AVOIDANCE",

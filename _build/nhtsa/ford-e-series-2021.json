@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "ford",
@@ -48,11 +48,11 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=ford&model=E-350&modelYear=2021",
-    "count": 25,
+    "count": 32,
     "top": [
      [
       "ENGINE",
-      14
+      21
      ],
      [
       "SERVICE BRAKES",
@@ -120,8 +120,12 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=ford&model=E-450&modelYear=2021",
-    "count": 28,
+    "count": 38,
     "top": [
+     [
+      "ENGINE",
+      17
+     ],
      [
       "SERVICE BRAKES",
       11
@@ -129,10 +133,6 @@
      [
       "STEERING",
       11
-     ],
-     [
-      "ENGINE",
-      7
      ],
      [
       "HYDRAULIC",

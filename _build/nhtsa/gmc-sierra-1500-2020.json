@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "gmc",
@@ -84,23 +84,23 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=gmc&model=SIERRA+1500&modelYear=2020",
-    "count": 486,
+    "count": 497,
     "top": [
      [
       "ENGINE",
-      245
+      251
      ],
      [
       "POWER TRAIN",
-      99
+      101
      ],
      [
       "ELECTRICAL SYSTEM",
-      81
+      82
      ],
      [
       "SERVICE BRAKES",
-      53
+      54
      ],
      [
       "UNKNOWN OR OTHER",

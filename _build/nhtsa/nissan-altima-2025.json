@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "nissan",
@@ -24,10 +24,18 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=ALTIMA&modelYear=2025",
-    "count": 7,
+    "count": 11,
     "top": [
      [
+      "FORWARD COLLISION AVOIDANCE",
+      2
+     ],
+     [
       "SERVICE BRAKES",
+      2
+     ],
+     [
+      "WHEELS",
       2
      ],
      [
@@ -36,14 +44,6 @@
      ],
      [
       "AIR BAGS",
-      1
-     ],
-     [
-      "BACK OVER PREVENTION",
-      1
-     ],
-     [
-      "ELECTRICAL SYSTEM",
       1
      ]
     ]

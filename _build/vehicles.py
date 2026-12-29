@@ -367,11 +367,52 @@ CIVIC_2018 = V(
         ("turn", "Turn signal", "Front turn signal lights: 21 W amber on halogen headlight models, or LED on LED headlight models. Rear turn signal lights: 21 W amber. Back up lights: 16 W."),
     ],
     [("2018 Honda Civic Sedan Owner's Manual",
-      "https://cdn.dealereprocess.org/cdn/servicemanuals/honda/2018-civic.pdf",
+      "https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1818OM/enu/ATBA1818OM.PDF",
       "American Honda Motor Co., Inc.", "2018",
-      "Book id 18 CIVIC 4D. Remote transmitter care, page 562. Light bulb specifications near the end of the book. Wiper rubber procedure about pages 547 to 549. This file is the Honda manual as hosted for dealers.")],
+      "Official Honda sedan book, 18 CIVIC 4D. Remote transmitter care, page 562: master key CR1620, smart entry remote CR2032. Specifications light-bulb table: halogen low beam H11 55 W, halogen high beam HB3 60 W, with LED rows on other trims. Wiper chapter describes rubber replacement and prints no inch length.")],
     note="Figures are for the 2018 Civic sedan book. A hatchback or coupe can differ. The manual says some items are not on all models.",
 )
+CIVIC_2018["seo_title"] = "2018 Civic key: CR1620 or CR2032"
+CIVIC_2019 = V(
+    "Honda", "Civic", 2019, [("honda", "CIVIC")],
+    [
+        ("key", "Key fob battery", "Master keys with a remote transmitter: CR1620. Smart entry remote: CR2032. The manual marks each one as not available on all models. Remote Transmitter Care, page 596."),
+        ("wiper", "Front wiper", "Checking and Maintaining Wiper Blades, page 581, tells you how to change the blade rubber. It does not print a driver or passenger inch length."),
+        ("rear", "Rear wiper", "This sedan manual does not print a rear wiper length."),
+        ("head", "Headlight", "Low beam: 55 W (H11) on halogen bulb type models, or LED. High beam: 60 W (HB3) on halogen models, or LED. Fog lights: 35 W (H8) or LED. The specifications pages use footnotes for tire size, SPORT mode, and Canadian Touring."),
+        ("brake", "Brake light", "Brake lights: 21 W. High-mount brake light: 21 W on models without SPORT mode, or LED on models with SPORT mode. Tail and rear side marker lights: LED."),
+        ("turn", "Turn signal", "Front turn signal lights: 21 W amber on halogen headlight models, or LED on LED headlight models. Rear turn signal lights: 21 W amber. Back-up lights: 16 W. Front side marker lights: 3 W."),
+    ],
+    [("2019 Honda Civic Sedan Owner's Manual",
+      "https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA1919OM/enu/ATBA1919OM.PDF",
+      "American Honda Motor Co., Inc.", "2019",
+      "Official Honda sedan book. Remote transmitter care, page 596. Specifications light-bulb tables on pages 654 and 656. Wiper rubber procedure, page 581.")],
+    note="Figures are for the 2019 Civic sedan book. A hatchback or coupe can differ. The 2018 sedan book prints the same two key cells and the same H11 and HB3 halogen rows, but the page numbers are not the same.",
+)
+CIVIC_2019["published"] = "2026-12-29"
+CIVIC_2019["modified"] = "2026-12-29"
+CIVIC_2019["checked_h"] = "29 Dec 2026"
+CIVIC_2019["seo_title"] = "2019 Civic key fob battery and bulbs"
+CIVIC_2020 = V(
+    "Honda", "Civic", 2020, [("honda", "CIVIC")],
+    [
+        ("key", "Key fob battery", "Master keys with a remote transmitter: CR1620. Smart entry remote: CR2032. The manual marks each one as not available on all models. Remote Transmitter Care, pages 592 and 593."),
+        ("wiper", "Front wiper", "Checking and Maintaining Wiper Blades, page 577, tells you how to change the blade rubber. It does not print a driver or passenger inch length."),
+        ("rear", "Rear wiper", "This sedan manual does not print a rear wiper length."),
+        ("head", "Headlight", "Low beam: 55 W (H11) on halogen models, or LED. High beam: 60 W (HB3) on halogen models, or LED. The specifications footnotes split halogen and LED by SPORT mode, Touring, and tire size. Fog lights: 35 W (H8) or LED."),
+        ("brake", "Brake light", "Brake lights: 21 W. High-mount brake light: 21 W on models without SPORT mode, or LED on models with SPORT mode. Tail and rear side marker lights: LED."),
+        ("turn", "Turn signal", "Front turn signal lights: 21 W amber on halogen headlight models, or LED on LED headlight models. Rear turn signal lights: 21 W amber. Back-up lights: 16 W. Front side marker lights: 3 W."),
+    ],
+    [("2020 Honda Civic Sedan Owner's Manual",
+      "https://techinfo.honda.com/rjanisis/pubs/OM/AH/ATBA2020OM/enu/ATBA2020OM.pdf",
+      "American Honda Motor Co., Inc.", "2020",
+      "Official Honda sedan book, 20 CIVIC 4D, file dated 6 July 2020. Remote transmitter care, pages 592 and 593. Specifications light-bulb tables on pages 650 and 652. Wiper rubber procedure, page 577.")],
+    note="Figures are for the 2020 Civic sedan book. A hatchback can differ. The key cells match the 2018 and 2019 sedan books. The bulb footnotes do not: 2020 splits halogen and LED by SPORT mode, Touring, and tire size.",
+)
+CIVIC_2020["published"] = "2026-12-29"
+CIVIC_2020["modified"] = "2026-12-29"
+CIVIC_2020["checked_h"] = "29 Dec 2026"
+CIVIC_2020["seo_title"] = "2020 Civic key fob battery and bulbs"
 CRV_2025 = V(
     "Honda", "CR-V", 2025, [("honda", "CR-V")],
     [
@@ -472,8 +513,22 @@ VEHICLES = [
     EXPEDITION_2020, EDGE_2019, EDGE_2020, NAUTILUS_2020, ESERIES_2021, PIU_2021,
     WRANGLER_2020, WRANGLER_2024, WRANGLER_2026, CHEROKEE_2023, GRAND_2025,
     RAM_2020, RAM_2023, RAM_2026, DURANGO_2023,
-    CIVIC_2018, CRV_2025, GH_2024, COROLLA_H_2025, CROSS_H_2024,
+    CIVIC_2018, CIVIC_2019, CIVIC_2020, CRV_2025, GH_2024, COROLLA_H_2025, CROSS_H_2024,
 ]
 
 from vehicles_wave2 import WAVE2
 VEHICLES.extend(WAVE2)
+
+# NHTSA snapshots refreshed 29 Dec 2026. The manual checked date stays on the page.
+# The modified date moves because the recall and complaint block is part of the page.
+import json as _json, os as _os, re as _re
+_nhtsa_dir = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "nhtsa")
+for _v in VEHICLES:
+    _slug = _re.sub(r"[^a-z0-9]+", "-", f"{_v['make']} {_v['model']} {_v['year']}".lower()).strip("-")
+    _fp = _os.path.join(_nhtsa_dir, _slug + ".json")
+    if not _os.path.isfile(_fp):
+        continue
+    with open(_fp, encoding="utf-8") as _fh:
+        _doc = _json.load(_fh)
+    if _doc.get("retrieved") == "2026-12-29" and _v.get("modified", "") < "2026-12-29":
+        _v["modified"] = "2026-12-29"

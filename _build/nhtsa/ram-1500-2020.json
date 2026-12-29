@@ -1,12 +1,12 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "ram",
    "model": "1500",
    "recalls": {
     "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ram&model=1500&modelYear=2020",
-    "count": 14,
+    "count": 15,
     "items": [
      {
       "id": "19V407000",
@@ -91,32 +91,38 @@
       "component": "SEAT BELTS:REAR/OTHER:ANCHORAGE",
       "date": "30/07/2026",
       "park": false
+     },
+     {
+      "id": "26V805000",
+      "component": "AIR BAGS:SIDE/WINDOW:CURTAIN:INFLATOR",
+      "date": "10/12/2026",
+      "park": false
      }
     ]
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=ram&model=1500&modelYear=2020",
-    "count": 647,
+    "count": 667,
     "top": [
      [
       "ELECTRICAL SYSTEM",
-      167
+      171
      ],
      [
       "ENGINE",
-      157
+      161
      ],
      [
       "UNKNOWN OR OTHER",
-      114
-     ],
-     [
-      "STEERING",
-      65
+      118
      ],
      [
       "POWER TRAIN",
-      63
+      68
+     ],
+     [
+      "STEERING",
+      66
      ]
     ]
    }

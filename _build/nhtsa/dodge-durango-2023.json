@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "dodge",
@@ -24,11 +24,11 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=dodge&model=DURANGO&modelYear=2023",
-    "count": 39,
+    "count": 43,
     "top": [
      [
       "EXTERIOR LIGHTING",
-      15
+      17
      ],
      [
       "ELECTRICAL SYSTEM",
@@ -40,11 +40,11 @@
      ],
      [
       "ENGINE",
-      6
+      7
      ],
      [
       "AIR BAGS",
-      3
+      4
      ]
     ]
    }

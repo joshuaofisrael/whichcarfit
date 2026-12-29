@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "nissan",
@@ -24,11 +24,11 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=SENTRA&modelYear=2022",
-    "count": 81,
+    "count": 82,
     "top": [
      [
       "STEERING",
-      31
+      32
      ],
      [
       "ELECTRICAL SYSTEM",
@@ -36,7 +36,7 @@
      ],
      [
       "UNKNOWN OR OTHER",
-      16
+      17
      ],
      [
       "FORWARD COLLISION AVOIDANCE",

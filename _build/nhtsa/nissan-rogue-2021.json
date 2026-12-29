@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "nissan",
@@ -72,27 +72,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=ROGUE&modelYear=2021",
-    "count": 298,
+    "count": 311,
     "top": [
      [
       "UNKNOWN OR OTHER",
-      80
+      82
      ],
      [
       "ELECTRICAL SYSTEM",
-      62
+      68
      ],
      [
       "ENGINE",
-      55
+      63
      ],
      [
       "FUEL/PROPULSION SYSTEM",
-      34
+      35
      ],
      [
       "FORWARD COLLISION AVOIDANCE",
-      29
+      31
      ]
     ]
    }

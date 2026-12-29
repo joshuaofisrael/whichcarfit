@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "jeep",
@@ -36,23 +36,23 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=jeep&model=GRAND+CHEROKEE&modelYear=2025",
-    "count": 81,
+    "count": 90,
     "top": [
      [
       "ELECTRICAL SYSTEM",
-      32
+      34
      ],
      [
       "ENGINE",
-      24
+      25
      ],
      [
       "UNKNOWN OR OTHER",
-      16
+      19
      ],
      [
       "POWER TRAIN",
-      14
+      16
      ],
      [
       "FUEL/PROPULSION SYSTEM",

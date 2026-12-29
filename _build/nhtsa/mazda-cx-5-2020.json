@@ -1,33 +1,33 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "mazda",
    "model": "CX-5",
    "recalls": {
     "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=mazda&model=CX-5&modelYear=2020",
-    "error": "400",
+    "count": 0,
     "items": []
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=mazda&model=CX-5&modelYear=2020",
-    "count": 110,
+    "count": 116,
     "top": [
      [
       "ELECTRICAL SYSTEM",
-      31
+      34
      ],
      [
       "UNKNOWN OR OTHER",
-      25
+      26
      ],
      [
       "ENGINE",
-      18
+      19
      ],
      [
       "SERVICE BRAKES",
-      15
+      16
      ],
      [
       "FORWARD COLLISION AVOIDANCE",

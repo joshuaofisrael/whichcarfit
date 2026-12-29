@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-21",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "honda",
@@ -54,11 +54,11 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=honda&model=CR-V&modelYear=2020",
-    "count": 365,
+    "count": 371,
     "top": [
      [
       "FORWARD COLLISION AVOIDANCE",
-      74
+      75
      ],
      [
       "AIR BAGS",
@@ -66,11 +66,11 @@
      ],
      [
       "STEERING",
-      45
+      46
      ],
      [
       "ELECTRICAL SYSTEM",
-      44
+      45
      ],
      [
       "FUEL/PROPULSION SYSTEM",

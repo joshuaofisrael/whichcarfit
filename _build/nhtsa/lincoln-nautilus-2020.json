@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "lincoln",
@@ -42,11 +42,11 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=lincoln&model=NAUTILUS&modelYear=2020",
-    "count": 34,
+    "count": 35,
     "top": [
      [
       "POWER TRAIN",
-      17
+      18
      ],
      [
       "ENGINE",
@@ -54,7 +54,7 @@
      ],
      [
       "ELECTRICAL SYSTEM",
-      3
+      4
      ],
      [
       "EXTERIOR LIGHTING",

@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "nissan",
@@ -30,23 +30,23 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=ROGUE&modelYear=2025",
-    "count": 208,
+    "count": 233,
     "top": [
      [
       "UNKNOWN OR OTHER",
-      79
-     ],
-     [
-      "VISIBILITY/WIPER",
-      50
+      84
      ],
      [
       "VISIBILITY",
-      42
+      54
+     ],
+     [
+      "VISIBILITY/WIPER",
+      51
      ],
      [
       "ENGINE",
-      15
+      21
      ],
      [
       "FORWARD COLLISION AVOIDANCE",

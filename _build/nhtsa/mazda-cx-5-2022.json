@@ -1,21 +1,21 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "mazda",
    "model": "CX-5",
    "recalls": {
     "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=mazda&model=CX-5&modelYear=2022",
-    "error": "400",
+    "count": 0,
     "items": []
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=mazda&model=CX-5&modelYear=2022",
-    "count": 65,
+    "count": 71,
     "top": [
      [
       "EXTERIOR LIGHTING",
-      23
+      28
      ],
      [
       "ENGINE",
@@ -23,7 +23,7 @@
      ],
      [
       "UNKNOWN OR OTHER",
-      9
+      10
      ],
      [
       "ELECTRICAL SYSTEM",
