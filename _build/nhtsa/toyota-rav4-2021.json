@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-19",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "toyota",
@@ -18,7 +18,7 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=toyota&model=RAV4&modelYear=2021",
-    "count": 392,
+    "count": 394,
     "top": [
      [
       "AIR BAGS",
@@ -30,7 +30,7 @@
      ],
      [
       "ELECTRICAL SYSTEM",
-      47
+      48
      ],
      [
       "ENGINE",

@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-20",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "toyota",
@@ -24,11 +24,15 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=toyota&model=CAMRY&modelYear=2023",
-    "count": 68,
+    "count": 75,
     "top": [
      [
       "UNKNOWN OR OTHER",
       18
+     ],
+     [
+      "POWER TRAIN",
+      11
      ],
      [
       "ELECTRICAL SYSTEM",
@@ -36,15 +40,11 @@
      ],
      [
       "FUEL/PROPULSION SYSTEM",
-      7
-     ],
-     [
-      "POWER TRAIN",
-      7
+      8
      ],
      [
       "VEHICLE SPEED CONTROL",
-      7
+      8
      ]
     ]
    }

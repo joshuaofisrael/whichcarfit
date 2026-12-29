@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-20",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "tesla",
@@ -30,27 +30,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=tesla&model=Model+Y&modelYear=2025",
-    "count": 118,
+    "count": 130,
     "top": [
      [
       "FORWARD COLLISION AVOIDANCE",
-      50
+      55
      ],
      [
       "UNKNOWN OR OTHER",
-      30
+      35
      ],
      [
       "LANE DEPARTURE",
-      24
+      26
      ],
      [
       "ELECTRICAL SYSTEM",
-      22
+      23
      ],
      [
-      "SERVICE BRAKES",
-      16
+      "BACK OVER PREVENTION",
+      18
      ]
     ]
    }

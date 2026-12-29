@@ -1,0 +1,65 @@
+{
+ "retrieved": "2026-12-29",
+ "groups": [
+  {
+   "make": "honda",
+   "model": "CIVIC",
+   "recalls": {
+    "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=honda&model=CIVIC&modelYear=2019",
+    "count": 4,
+    "items": [
+     {
+      "id": "20V314000",
+      "component": "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP",
+      "date": "28/05/2020",
+      "park": false
+     },
+     {
+      "id": "21V215000",
+      "component": "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP",
+      "date": "25/03/2021",
+      "park": false
+     },
+     {
+      "id": "23V858000",
+      "component": "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP",
+      "date": "19/12/2023",
+      "park": false
+     },
+     {
+      "id": "26V332000",
+      "component": "AIR BAGS:SENSOR:OCCUPANT CLASSIFICATION:FRONT PASSENGER",
+      "date": "22/05/2026",
+      "park": false
+     }
+    ]
+   },
+   "complaints": {
+    "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=honda&model=CIVIC&modelYear=2019",
+    "count": 345,
+    "top": [
+     [
+      "STEERING",
+      80
+     ],
+     [
+      "FUEL SYSTEM",
+      63
+     ],
+     [
+      "FUEL/PROPULSION SYSTEM",
+      62
+     ],
+     [
+      "GASOLINE",
+      62
+     ],
+     [
+      "UNKNOWN OR OTHER",
+      40
+     ]
+    ]
+   }
+  }
+ ]
+}

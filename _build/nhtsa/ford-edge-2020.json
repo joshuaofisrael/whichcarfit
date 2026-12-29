@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "ford",
@@ -36,23 +36,23 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=ford&model=EDGE&modelYear=2020",
-    "count": 331,
+    "count": 338,
     "top": [
      [
       "POWER TRAIN",
-      193
+      197
      ],
      [
       "ENGINE",
-      53
+      56
      ],
      [
       "UNKNOWN OR OTHER",
-      50
+      52
      ],
      [
       "ELECTRICAL SYSTEM",
-      25
+      26
      ],
      [
       "FORWARD COLLISION AVOIDANCE",

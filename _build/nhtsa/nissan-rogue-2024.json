@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "nissan",
@@ -36,27 +36,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=ROGUE&modelYear=2024",
-    "count": 239,
+    "count": 263,
     "top": [
      [
       "ENGINE",
-      72
+      76
      ],
      [
       "UNKNOWN OR OTHER",
-      71
+      72
      ],
      [
       "POWER TRAIN",
+      48
+     ],
+     [
+      "VISIBILITY",
       44
      ],
      [
       "ELECTRICAL SYSTEM",
-      29
-     ],
-     [
-      "VISIBILITY",
-      29
+      30
      ]
     ]
    }

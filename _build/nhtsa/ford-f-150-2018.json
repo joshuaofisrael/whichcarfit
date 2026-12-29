@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "ford",
@@ -126,23 +126,23 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=ford&model=F-150&modelYear=2018",
-    "count": 105,
+    "count": 133,
     "top": [
      [
       "POWER TRAIN",
-      74
+      90
      ],
      [
       "ENGINE",
-      20
+      27
      ],
      [
       "UNKNOWN OR OTHER",
-      8
+      12
      ],
      [
       "ELECTRICAL SYSTEM",
-      6
+      10
      ],
      [
       "SERVICE BRAKES",

@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-19",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "toyota",
@@ -54,27 +54,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=toyota&model=RAV4&modelYear=2019",
-    "count": 889,
+    "count": 894,
     "top": [
      [
       "FUEL/PROPULSION SYSTEM",
-      255
+      256
      ],
      [
       "ENGINE",
-      209
+      210
      ],
      [
       "UNKNOWN OR OTHER",
-      169
+      170
      ],
      [
       "ELECTRICAL SYSTEM",
-      103
+      106
      ],
      [
       "STRUCTURE",
-      91
+      92
      ]
     ]
    }

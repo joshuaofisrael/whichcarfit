@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "chevrolet",
@@ -30,7 +30,7 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=chevrolet&model=TAHOE&modelYear=2020",
-    "count": 58,
+    "count": 59,
     "top": [
      [
       "ENGINE",
@@ -42,15 +42,15 @@
      ],
      [
       "ELECTRICAL SYSTEM",
-      12
+      13
      ],
      [
       "SERVICE BRAKES",
-      6
+      7
      ],
      [
       "STEERING",
-      6
+      7
      ]
     ]
    }

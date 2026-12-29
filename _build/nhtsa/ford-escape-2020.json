@@ -1,12 +1,12 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "ford",
    "model": "ESCAPE",
    "recalls": {
     "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=ESCAPE&modelYear=2020",
-    "count": 23,
+    "count": 24,
     "items": [
      {
       "id": "19V633000",
@@ -143,34 +143,40 @@
      {
       "id": "26V123000",
       "component": "BACK OVER PREVENTION:SOFTWARE",
-      "date": "04/03/2026",
+      "date": "03/03/2026",
+      "park": false
+     },
+     {
+      "id": "26V782000",
+      "component": "ENGINE AND ENGINE COOLING:EXHAUST SYSTEM:EMISSION CONTROL:CATALYTIC CONVERTER",
+      "date": "24/11/2026",
       "park": false
      }
     ]
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=ford&model=ESCAPE&modelYear=2020",
-    "count": 1554,
+    "count": 1649,
     "top": [
      [
       "STRUCTURE",
-      606
+      609
      ],
      [
       "UNKNOWN OR OTHER",
-      309
+      343
      ],
      [
       "POWER TRAIN",
-      243
+      249
      ],
      [
       "ELECTRICAL SYSTEM",
-      160
+      162
      ],
      [
-      "FUEL SYSTEM",
-      124
+      "ENGINE",
+      159
      ]
     ]
    }

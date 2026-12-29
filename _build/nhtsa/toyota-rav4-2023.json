@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-19",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "toyota",
@@ -30,27 +30,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=toyota&model=RAV4&modelYear=2023",
-    "count": 170,
+    "count": 180,
     "top": [
      [
       "ELECTRICAL SYSTEM",
-      49
+      50
      ],
      [
       "UNKNOWN OR OTHER",
-      42
+      46
      ],
      [
       "STEERING",
-      27
+      30
      ],
      [
       "ENGINE",
-      25
+      27
      ],
      [
       "FORWARD COLLISION AVOIDANCE",
-      20
+      22
      ]
     ]
    }

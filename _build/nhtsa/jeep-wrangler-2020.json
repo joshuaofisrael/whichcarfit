@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "jeep",
@@ -84,15 +84,15 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=jeep&model=WRANGLER&modelYear=2020",
-    "count": 620,
+    "count": 626,
     "top": [
      [
       "STEERING",
-      240
+      242
      ],
      [
       "ELECTRICAL SYSTEM",
-      183
+      184
      ],
      [
       "UNKNOWN OR OTHER",
@@ -104,7 +104,7 @@
      ],
      [
       "SUSPENSION",
-      52
+      53
      ]
     ]
    }

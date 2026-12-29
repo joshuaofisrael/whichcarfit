@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-21",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "toyota",
@@ -30,7 +30,7 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=toyota&model=COROLLA&modelYear=2020",
-    "count": 319,
+    "count": 321,
     "top": [
      [
       "ENGINE",
@@ -46,7 +46,7 @@
      ],
      [
       "ELECTRICAL SYSTEM",
-      35
+      36
      ],
      [
       "SERVICE BRAKES",

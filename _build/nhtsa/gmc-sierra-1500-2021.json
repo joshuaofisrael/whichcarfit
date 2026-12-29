@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "gmc",
@@ -54,27 +54,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=gmc&model=SIERRA+1500&modelYear=2021",
-    "count": 608,
+    "count": 636,
     "top": [
      [
       "ENGINE",
-      329
+      342
      ],
      [
       "POWER TRAIN",
-      147
+      155
      ],
      [
       "ELECTRICAL SYSTEM",
-      76
+      78
      ],
      [
       "ENGINE AND ENGINE COOLING",
-      51
+      54
      ],
      [
       "UNKNOWN OR OTHER",
-      47
+      48
      ]
     ]
    }

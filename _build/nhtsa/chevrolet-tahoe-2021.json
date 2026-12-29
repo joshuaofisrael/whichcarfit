@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "chevrolet",
@@ -108,27 +108,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=chevrolet&model=TAHOE&modelYear=2021",
-    "count": 469,
+    "count": 486,
     "top": [
      [
       "ENGINE",
-      174
-     ],
-     [
-      "FUEL/PROPULSION SYSTEM",
-      96
+      179
      ],
      [
       "POWER TRAIN",
-      92
+      102
+     ],
+     [
+      "FUEL/PROPULSION SYSTEM",
+      97
      ],
      [
       "ELECTRICAL SYSTEM",
-      58
+      59
      ],
      [
       "UNKNOWN OR OTHER",
-      42
+      45
      ]
     ]
    }

@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "ford",
@@ -30,7 +30,7 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=ford&model=FUSION&modelYear=2020",
-    "count": 186,
+    "count": 189,
     "top": [
      [
       "POWER TRAIN",
@@ -38,11 +38,11 @@
      ],
      [
       "ENGINE",
-      53
+      54
      ],
      [
       "ELECTRICAL SYSTEM",
-      38
+      41
      ],
      [
       "UNKNOWN OR OTHER",

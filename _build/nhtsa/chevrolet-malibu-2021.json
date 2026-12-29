@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "chevrolet",
@@ -24,7 +24,7 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=chevrolet&model=MALIBU&modelYear=2021",
-    "count": 90,
+    "count": 91,
     "top": [
      [
       "UNKNOWN OR OTHER",
@@ -36,7 +36,7 @@
      ],
      [
       "POWER TRAIN",
-      28
+      29
      ],
      [
       "ENGINE",

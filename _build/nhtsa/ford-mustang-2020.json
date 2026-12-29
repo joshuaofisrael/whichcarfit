@@ -1,12 +1,12 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "ford",
    "model": "MUSTANG",
    "recalls": {
     "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=MUSTANG&modelYear=2020",
-    "count": 8,
+    "count": 9,
     "items": [
      {
       "id": "20V263000",
@@ -53,26 +53,32 @@
      {
       "id": "25V695000",
       "component": "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA",
-      "date": "14/10/2025",
+      "date": "13/10/2025",
+      "park": false
+     },
+     {
+      "id": "26V814000",
+      "component": "AIR BAGS:FRONTAL",
+      "date": "14/12/2026",
       "park": false
      }
     ]
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=ford&model=MUSTANG&modelYear=2020",
-    "count": 122,
+    "count": 123,
     "top": [
      [
       "ELECTRICAL SYSTEM",
       26
      ],
      [
-      "POWER TRAIN",
+      "ENGINE",
       26
      ],
      [
-      "ENGINE",
-      25
+      "POWER TRAIN",
+      26
      ],
      [
       "UNKNOWN OR OTHER",

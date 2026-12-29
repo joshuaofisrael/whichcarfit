@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "hyundai",
@@ -18,11 +18,11 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=hyundai&model=TUCSON&modelYear=2020",
-    "count": 180,
+    "count": 181,
     "top": [
      [
       "ENGINE",
-      74
+      75
      ],
      [
       "SERVICE BRAKES",

@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-20",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "toyota",
@@ -48,27 +48,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=toyota&model=CAMRY+HYBRID&modelYear=2025",
-    "count": 181,
+    "count": 187,
     "top": [
      [
-      "UNKNOWN OR OTHER",
-      34
+      "STRUCTURE",
+      35
      ],
      [
-      "STRUCTURE",
-      33
+      "UNKNOWN OR OTHER",
+      35
      ],
      [
       "ELECTRICAL SYSTEM",
-      28
+      29
+     ],
+     [
+      "SEATS",
+      21
      ],
      [
       "VISIBILITY/WIPER",
       21
-     ],
-     [
-      "SEATS",
-      20
      ]
     ]
    }

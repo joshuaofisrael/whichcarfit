@@ -5,6 +5,9 @@
 Independent. Not affiliated with any car maker. Confirm parts on the vehicle and in the manual.
 
 ## Guides
+- [Fitment guides](https://whichcarfit.com/guides/)
+- [Which key fob battery fits](https://whichcarfit.com/guides/which-key-fob-battery/)
+- [Wiper sizes and part numbers](https://whichcarfit.com/guides/wiper-blade-sizes-and-part-numbers/)
 - [How to read a fitment chart](https://whichcarfit.com/fitment/)
 - [Key fob battery](https://whichcarfit.com/fitment/key-fob-battery/)
 - [Wiper blades](https://whichcarfit.com/fitment/wiper-blades/)
@@ -38,6 +41,8 @@ Independent. Not affiliated with any car maker. Confirm parts on the vehicle and
 - [2026 Ram 1500](https://whichcarfit.com/cars/ram/1500/2026/)
 - [2023 Dodge Durango](https://whichcarfit.com/cars/dodge/durango/2023/)
 - [2018 Honda Civic](https://whichcarfit.com/cars/honda/civic/2018/)
+- [2019 Honda Civic](https://whichcarfit.com/cars/honda/civic/2019/)
+- [2020 Honda Civic](https://whichcarfit.com/cars/honda/civic/2020/)
 - [2025 Honda CR-V](https://whichcarfit.com/cars/honda/cr-v/2025/)
 - [2024 Toyota Grand Highlander](https://whichcarfit.com/cars/toyota/grand-highlander/2024/)
 - [2025 Toyota Corolla Hybrid](https://whichcarfit.com/cars/toyota/corolla-hybrid/2025/)

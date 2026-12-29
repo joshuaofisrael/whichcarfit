@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "ford",
@@ -78,26 +78,26 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=ford&model=F-150&modelYear=2020",
-    "count": 61,
+    "count": 76,
     "top": [
      [
       "POWER TRAIN",
-      43
+      54
      ],
      [
       "ENGINE",
-      8
+      9
      ],
      [
       "ELECTRICAL SYSTEM",
-      7
+      8
      ],
      [
-      "STEERING",
-      2
+      "UNKNOWN OR OTHER",
+      3
      ],
      [
-      "SUSPENSION",
+      "FORWARD COLLISION AVOIDANCE",
       2
      ]
     ]

@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "nissan",
@@ -18,7 +18,7 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=ROGUE&modelYear=2020",
-    "count": 154,
+    "count": 155,
     "top": [
      [
       "FORWARD COLLISION AVOIDANCE",
@@ -37,7 +37,7 @@
       32
      ],
      [
-      "SEATS",
+      "ENGINE",
       10
      ]
     ]

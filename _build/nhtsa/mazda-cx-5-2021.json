@@ -1,25 +1,25 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "mazda",
    "model": "CX-5",
    "recalls": {
     "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=mazda&model=CX-5&modelYear=2021",
-    "error": "400",
+    "count": 0,
     "items": []
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=mazda&model=CX-5&modelYear=2021",
-    "count": 150,
+    "count": 155,
     "top": [
      [
       "ENGINE",
-      81
+      82
      ],
      [
       "POWER TRAIN",
-      17
+      20
      ],
      [
       "UNKNOWN OR OTHER",

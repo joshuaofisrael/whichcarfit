@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "toyota",
@@ -36,23 +36,23 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=toyota&model=GRAND+HIGHLANDER&modelYear=2024",
-    "count": 243,
+    "count": 257,
     "top": [
      [
       "UNKNOWN OR OTHER",
-      61
+      63
      ],
      [
       "POWER TRAIN",
-      53
+      59
      ],
      [
       "ENGINE",
-      38
+      41
      ],
      [
       "FUEL/PROPULSION SYSTEM",
-      35
+      37
      ],
      [
       "AIR BAGS",

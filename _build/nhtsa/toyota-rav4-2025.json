@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-19",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "toyota",
@@ -30,7 +30,7 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=toyota&model=RAV4&modelYear=2025",
-    "count": 98,
+    "count": 101,
     "top": [
      [
       "UNKNOWN OR OTHER",
@@ -49,7 +49,7 @@
       9
      ],
      [
-      "VEHICLE SPEED CONTROL",
+      "STRUCTURE",
       9
      ]
     ]

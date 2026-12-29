@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "ford",
@@ -101,7 +101,7 @@
      {
       "id": "26V344000",
       "component": "SEAT BELTS:PRETENSIONER",
-      "date": "28/05/2026",
+      "date": "27/05/2026",
       "park": false
      },
      {
@@ -120,27 +120,27 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=ford&model=EXPEDITION&modelYear=2020",
-    "count": 433,
+    "count": 454,
     "top": [
      [
       "POWER TRAIN",
-      271
+      282
      ],
      [
       "UNKNOWN OR OTHER",
-      60
+      67
      ],
      [
       "ENGINE",
-      53
+      55
      ],
      [
       "SEAT BELTS",
-      41
+      43
      ],
      [
       "ELECTRICAL SYSTEM",
-      35
+      36
      ]
     ]
    }

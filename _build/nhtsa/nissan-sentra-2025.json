@@ -1,5 +1,5 @@
 {
- "retrieved": "2026-11-16",
+ "retrieved": "2026-12-29",
  "groups": [
   {
    "make": "nissan",
@@ -36,18 +36,18 @@
    },
    "complaints": {
     "url": "https://api.nhtsa.gov/complaints/complaintsByVehicle?make=nissan&model=SENTRA&modelYear=2025",
-    "count": 34,
+    "count": 36,
     "top": [
+     [
+      "UNKNOWN OR OTHER",
+      8
+     ],
      [
       "ELECTRICAL SYSTEM",
       6
      ],
      [
       "POWER TRAIN",
-      6
-     ],
-     [
-      "UNKNOWN OR OTHER",
       6
      ],
      [
