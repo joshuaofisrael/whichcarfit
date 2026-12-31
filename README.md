@@ -17,4 +17,4 @@ python3 _build/legal_gate.py check --no-queue
 
 The launch command (set `NOINDEX = False`, paste the GA4 Measurement ID, rebuild, check, legal gate, IndexNow) is in `LAUNCH-NOTES.md`. `./indexnow.sh` refuses to ping while the flag is on.
 
-Facts come from the owner's manual linked on each year page and from NHTSA's public API. A figure that is not in the manual is left unstated. Do not copy one year's chart onto another year.
+Facts come from the owner's manual linked on each year page and from NHTSA's public API. Each year page carries a consistent fluids/tires/bulbs block (tire size, oil type and capacity, coolant type, and the exterior bulb chart) with query-shaped headings. A figure that is not in the manual is left unstated. Do not copy one year's chart onto another year.

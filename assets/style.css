@@ -18,6 +18,9 @@ table.list thead th{background:var(--navy);color:#fff}
 .hero{padding:.5rem 0 0}
 details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;margin:.5rem 0}summary{font-weight:700;cursor:pointer}
 .sources{border-top:2px solid var(--line);margin-top:2rem}
+.specs{margin:1.4rem 0 1.6rem;padding:0}
+.specs h3{margin-top:1.2rem;font-size:1.15rem}
+.specs ul{margin:.3rem 0 .6rem;padding-left:1.2rem}
 form.picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1rem 0}
 form.picker label{font-weight:700;display:block}select,input{font:inherit;padding:.45rem .5rem;border:2px solid #6b7a83;border-radius:6px;background:#fff;color:var(--ink);width:100%}
 footer.site{background:var(--navy);color:#eef3f6;padding:1.5rem 0;margin-top:2rem}footer.site a{color:#ffd59a}.flinks{line-height:2}.legal-line{font-size:.9rem;color:var(--muted)}footer .legal-line{color:#cfd9de}

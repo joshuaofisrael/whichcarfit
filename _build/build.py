@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import (NOINDEX, BASE_URL, BRAND, DOMAIN, PUBLISHED, PUBLISHED_H,
                     INDEXNOW_KEY, CF_BEACON_TOKEN, CONTACT_EMAIL, LEGAL_LINE, GA4_ID)
 from vehicles import VEHICLES
+from vehicle_specs import query_make
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NHTSA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nhtsa")
@@ -389,7 +390,7 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, noindex=False, legal
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
 <meta name="robots" content="{robots}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{url('/og.png')}"><meta property="og:image:alt" content="Which Car Fit key mark"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{url('/og.png')}">
-<link rel="icon" href="{u('/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{u('/assets/style.css')}?v=4">{head_extra}{ldh}
+<link rel="icon" href="{u('/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{u('/assets/style.css')}?v=5">{head_extra}{ldh}
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="{u('/')}">{LOGO}<span>{BRAND}</span></a><nav class="main" aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">{bc}{body}<!-- ad-slot: below-content (reserved; no ad code) --></main>
@@ -405,14 +406,86 @@ def ext_link(title, href):
 def fit_map(v):
     return {k: (label, value) for k, label, value in v["fitment"]}
 
+def query_name(v):
+    """Search-shaped year + make + model, using Chevy etc. where people type that."""
+    return f"{v['year']} {query_make(v['make'])} {v['model']}"
+
+def placard_tire_note(qname):
+    return (
+        f"The owner's manual we opened for the {qname} does not print a single "
+        "original-equipment tire size figure we can copy. Tire size and cold "
+        "pressure are on the Tire and Loading Information label on the driver's "
+        "door jamb. Do not borrow a size from another year or from a parts listing."
+    )
+
+def specs_block(v, fm):
+    """Consistent tire / oil / coolant / bulb block with query-shaped headings."""
+    specs = v.get("specs") or {}
+    qname = query_name(v)
+    chunks = ['<section class="specs" aria-labelledby="specs-h">',
+              '<h2 id="specs-h">Fluids, tires, and bulbs</h2>',
+              "<p>These rows stay empty when that year's owner's manual does not "
+              "print a figure. Values below are transcribed from the manual cited "
+              "in Sources, not from a parts counter or another model year.</p>"]
+
+    tire = specs.get("tire")
+    chunks.append(f"<h3>{E(qname)} tire size</h3>")
+    if tire:
+        chunks.append(f"<p>{E(tire)}</p>")
+        chunks.append(
+            "<p class=\"note\">If more than one size is printed, match the Tire and "
+            "Loading Information label on the driver's door jamb to the package on "
+            "the vehicle.</p>")
+    else:
+        chunks.append(f"<p>{E(placard_tire_note(qname))}</p>")
+
+    oil = specs.get("oil")
+    chunks.append(f"<h3>{E(qname)} oil type and capacity</h3>")
+    if oil:
+        chunks.append(f"<p>{E(oil)}</p>")
+    else:
+        chunks.append(
+            f"<p>Engine oil type and capacity were not copied from the {E(qname)} "
+            "owner's manual for this page. Open the capacities or recommended "
+            "fluids chapter in the manual linked in Sources before you buy oil.</p>")
+
+    coolant = specs.get("coolant")
+    chunks.append(f"<h3>{E(qname)} coolant type</h3>")
+    if coolant:
+        chunks.append(f"<p>{E(coolant)}</p>")
+    else:
+        chunks.append(
+            f"<p>Coolant type was not copied from the {E(qname)} owner's manual for "
+            "this page. Open the cooling system or recommended fluids chapter in "
+            "the manual linked in Sources before you mix or refill coolant.</p>")
+
+    chunks.append(f"<h3>{E(qname)} bulb chart</h3>")
+    chunks.append(
+        "<p>Exterior lamp trade numbers from that year's bulb chart, when the "
+        "manual prints them:</p>")
+    chunks.append("<ul>")
+    for key in ("head", "brake", "turn"):
+        if key in fm:
+            chunks.append(f"<li><strong>{E(fm[key][0])}:</strong> {E(fm[key][1])}</li>")
+    chunks.append("</ul>")
+    chunks.append(
+        "<p class=\"note\">If the chart lists halogen and LED rows, match the row "
+        "to the lamps on the vehicle. LED assemblies the book sends to a dealer "
+        "are not given a trade number here.</p>")
+    chunks.append("</section>")
+    return "".join(chunks)
+
 def vehicle_page(v, by_model):
     path = vpath(v)
     # Most vehicles were checked in the 16 Nov 2026 launch batch; a few added
     # later carry their own real checked date in v["checked_h"].
     checked = v.get("checked_h", PUBLISHED_H)
     name = f"{v['year']} {v['make']} {v['model']}"
+    qname = query_name(v)
     title = v.get("seo_title") or f"Which parts fit a {name}?"
-    desc = f"Which key fob battery, wiper, and bulb fit a {name}? Figures are from that year's owner's manual, plus NHTSA recalls."
+    desc = clip(
+        f"{qname} tire size, oil type and capacity, coolant, key fob, wipers, "
+        f"and bulb chart from that year's owner's manual, plus NHTSA recalls.")
     rows = []
     for key, label, value in v["fitment"]:
         hub = next(p for p in PARTS if p[0] == key or (key == "rear" and p[0] == "wiper"))
@@ -422,18 +495,38 @@ def vehicle_page(v, by_model):
     # lead answers
     fm = fit_map(v)
     lead = []
+    specs = v.get("specs") or {}
+    if specs.get("tire"):
+        lead.append(f"<li><strong>Tire size:</strong> {E(specs['tire'])}</li>")
+    if specs.get("oil"):
+        lead.append(f"<li><strong>Oil type and capacity:</strong> {E(specs['oil'])}</li>")
+    if specs.get("coolant"):
+        lead.append(f"<li><strong>Coolant type:</strong> {E(specs['coolant'])}</li>")
     for key in ("key", "wiper", "rear", "head", "brake", "turn"):
         if key in fm:
             lead.append(f"<li><strong>{E(fm[key][0])}:</strong> {E(fm[key][1])}</li>")
     nhtsa = load_nhtsa(v)
     problem_html, faqs_extra = problems_block(v, nhtsa, checked)
+    tire_faq = specs.get("tire") or placard_tire_note(qname)
+    oil_faq = specs.get("oil") or (
+        f"Engine oil type and capacity were not copied from the {qname} owner's "
+        "manual for this page. Open the capacities chapter linked in Sources.")
+    cool_faq = specs.get("coolant") or (
+        f"Coolant type was not copied from the {qname} owner's manual for this "
+        "page. Open the recommended fluids chapter linked in Sources.")
     faqs = [
         (f"What battery does the {name} key fob take?",
          fm["key"][1] + " Match the remote you hold to the description, because some model years print two different cells."),
         (f"Which wiper, bulb, and battery fit a {name}?",
          "Battery: " + fm["key"][1] + " Front wiper: " + fm["wiper"][1] + " Headlight: " + fm["head"][1] + " Brake light: " + fm["brake"][1] + " Turn signal: " + fm["turn"][1]),
+        (f"{qname} tire size",
+         tire_faq),
+        (f"{qname} oil type and capacity",
+         oil_faq),
+        (f"{qname} coolant type",
+         cool_faq),
         (f"Where do I find the tire size and the bulb chart for a {name}?",
-         "Tire size and cold pressure are on the driver's door jamb label. The bulb types in the table on this page are taken from the owner's manual cited below, not from that label. If the manual lists more than one lamp package, match the row to the lamps on your vehicle."),
+         tire_faq + " The bulb types in the table on this page are taken from the owner's manual cited below. If the manual lists more than one lamp package, match the row to the lamps on your vehicle."),
         (f"Where do I look up recalls on a {name}?",
          "Go to https://www.nhtsa.gov/recalls and enter the VIN from the driver's door jamb. The campaigns listed on this page are what NHTSA's public recalls API returned for this model year on " + checked + "."),
     ]
@@ -477,6 +570,7 @@ def vehicle_page(v, by_model):
 <div class="answer"><p><strong>Direct answer</strong></p><ul>{"".join(lead)}</ul></div>
 {note}
 <p>Confirm every part against the owner's manual and the vehicle itself. This is a guide, not a repair instruction. Lamp packages change by trim, and a later book can change a chart. See the <a href="{u('/fitment/')}">fitment guide</a> for how we read a chart, and the <a href="{u('/fitment/key-fob-battery/')}">key fob battery</a> hub if you only need the cell.</p>
+{specs_block(v, fm)}
 <h2>Part fit</h2>
 <div class="tablewrap"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">What the manual prints</th><th scope="col">Source</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 {mid_related}
@@ -854,7 +948,7 @@ def static_pages():
            "Where Which Car Fit's battery, wiper, bulb, and recall facts come from.",
            "Sources and methods", f'''
 <p>Last checked {PUBLISHED_H}.</p>
-<h2>Owner's manuals</h2><p>Battery type, wiper part or length, and bulb type come from that model year's owner's manual. The page number or the chart name is in the source note. If a chart lists two lamp packages, both stay on the page. If the manual does not print a figure, we do not borrow one from a parts counter, a forum, or another year.</p>
+<h2>Owner's manuals</h2><p>Battery type, wiper part or length, bulb type, tire size, engine oil, and coolant come from that model year's owner's manual when the book prints them. The page number or the chart name is in the source note. If a chart lists two lamp packages or more than one tire size, both stay on the page. If the manual does not print a figure, we leave that row unstated rather than borrow one from a parts counter, a forum, or another year. Many GM books point tire size to the door jamb placard instead of printing a single size.</p>
 <h2>NHTSA</h2><p>Recall campaigns come from NHTSA's recalls API for that make, model, and model year. Complaint counts come from the complaints API. We store the count and the component names, not the complaint stories. A complaint is an owner report. It is not a finding that a part is defective. The VIN lookup at nhtsa.gov/recalls is the check for a specific car.</p>
 <h2>What we leave out</h2><p>We do not print repair steps. We do not turn a Motorcraft part number into an inch length unless the manual prints the inches. We do not use another site's bulb chart as the source.</p>
 <h2>Dates</h2><p>The published date is the day the page was first written. It does not change on a rebuild. The modified date changes when a fact on the page changes.</p>''', "Sources and methods")
