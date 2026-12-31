@@ -477,3 +477,21 @@ VEHICLES = [
 
 from vehicles_wave2 import WAVE2
 VEHICLES.extend(WAVE2)
+
+# Verified tire / oil / coolant figures from the same owner's manuals.
+# Attached after the full vehicle list so both wave files share one map.
+import re as _re
+from vehicle_specs import attach_specs as _attach_specs
+
+def _vkey(v):
+    def slug(s):
+        return _re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return f"{slug(v['make'])}-{slug(v['model'])}-{v['year']}"
+
+_attach_specs(VEHICLES, _vkey)
+
+# Pages that gained a verified fluids/tires block were re-checked 31 Dec 2026.
+for _v in VEHICLES:
+    if _v.get("specs"):
+        _v["modified"] = "2026-12-31"
+        _v["checked_h"] = "31 Dec 2026"
