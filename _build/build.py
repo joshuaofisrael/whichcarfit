@@ -182,7 +182,7 @@ def related_reads(items, heading="Related lookups"):
         if thumb:
             # Image-policy link must sit just before the <img> for check.py.
             img = (f'<a class="img-policy-ref" href="{u("/image-policy/")}">AI-generated image policy</a>'
-                   f'<a class="next-thumb" href="{u(href)}">'
+                   f'<a class="next-thumb" href="{u(href)}" aria-label="{E(label)}">'
                    f'<img src="{u(thumb["src"])}" alt="" width="320" height="180" loading="lazy"></a>'
                    f'<p class="next-cap"><a href="{u("/image-policy/")}">AI-generated image. Image policy.</a></p>')
         cards.append(
@@ -374,14 +374,16 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, noindex=False, legal
             f'src="https://www.googletagmanager.com/gtag/js?id={E(GA4_ID)}"></script>'
         )
         banner = (
-            '<div id="consent-banner" class="consent" hidden>'
-            '<p>Google Analytics 4 stays off unless you accept. Cloudflare Web Analytics counts visits and does not use cookies. '
+            '<div id="consent-banner" class="consent" role="dialog" aria-label="Analytics consent" hidden>'
+            '<p>Google Analytics 4 stays off unless you accept. Accepting turns on analytics only. This site does not load AdSense today. '
+            'Cloudflare Web Analytics counts visits and does not use cookies. '
             f'<a href="{u("/privacy/")}">Privacy</a></p>'
+            '<div class="btnrow" role="group" aria-label="Consent choices">'
             '<button type="button" class="btn" id="consent-accept">Accept</button>'
             '<button type="button" class="btn alt" id="consent-reject">Reject</button>'
-            '</div>'
+            '</div></div>'
         )
-        consent_js = f'<script src="{u("/assets/consent.js")}?v=1" defer></script>'
+        consent_js = f'<script src="{u("/assets/consent.js")}?v=3" defer></script>'
         cookie_link = f' | <a href="#consent-banner" id="cookie-settings">Cookie settings</a>'
     legal_html = f'<p class="legal-line">{LEGAL_LINE}</p>' if legal else ""
     return f'''<!doctype html>
@@ -389,11 +391,11 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, noindex=False, legal
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
 <meta name="robots" content="{robots}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{url('/og.png')}"><meta property="og:image:alt" content="Which Car Fit key mark"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{url('/og.png')}">
-<link rel="icon" href="{u('/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{u('/assets/style.css')}?v=4">{head_extra}{ldh}
+<link rel="icon" href="{u('/favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="{u('/assets/style.css')}?v=5">{head_extra}{ldh}
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="{u('/')}">{LOGO}<span>{BRAND}</span></a><nav class="main" aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">{bc}{body}<!-- ad-slot: below-content (reserved; no ad code) --></main>
-<footer class="site"><div class="wrap"><p class="fbrand"><strong>{BRAND}</strong>: key fob battery, wiper parts, bulb sizes, and NHTSA recalls by make, model, and year. Independent, and not affiliated with any car maker. Confirm every part on the vehicle and in the owner's manual.</p>
+<footer class="site"><div class="wrap"><p class="fbrand"><strong>{BRAND}</strong>: key fob battery, wiper parts, bulb sizes, and NHTSA recalls by make, model, and year. Independent, and not affiliated with any car maker. Verify fit and recalls by VIN and trim in the owner's manual and at NHTSA. No guarantee of fit.</p>
 <p class="flinks"><a href="{u('/about/')}">About</a> | <a href="{u('/contact/')}">Contact</a> | <a href="{u('/privacy/')}">Privacy</a> | <a href="{u('/terms/')}">Terms of use</a> | <a href="{u('/disclaimer/')}">Disclaimer</a> | <a href="{u('/copyright/')}">Copyright and DMCA</a> | <a href="{u('/ad-disclosure/')}">Advertising disclosure</a> | <a href="{u('/image-policy/')}">Image policy</a> | <a href="{u('/methodology/')}">Sources and methods</a>{cookie_link}</p>
 {legal_html}</div></footer>
 {banner}<script src="{u('/assets/site.js')}?v=1" defer></script>{consent_js}{beacon}
@@ -404,6 +406,52 @@ def ext_link(title, href):
 
 def fit_map(v):
     return {k: (label, value) for k, label, value in v["fitment"]}
+
+_TRIM_AMBIG = re.compile(
+    r"\b(trim|trims|type [abc]|package|packages|optional|if equipped|halogen and led|"
+    r"or led|and led|lariat|platinum|king ranch|limited|xlt|xl)\b",
+    re.I,
+)
+_FAIL_CLOSED = re.compile(
+    r"(does not print|is not printed|not printed|no [^.<>]{0,80}\bprinted\b|"
+    r"not given|do not guess|was not copied|not in the)",
+    re.I,
+)
+
+def fitment_value_cell(value):
+    """Render a fitment cell and fail closed when trim or figure is unknown."""
+    text = E(value)
+    notes = []
+    if _TRIM_AMBIG.search(value):
+        notes.append(
+            "Trim is not selected on this page. Match the printed row to your exact "
+            "trim, options, and the lamps or parts on the vehicle. Do not treat this "
+            "line as a guaranteed single fit."
+        )
+    if _FAIL_CLOSED.search(value):
+        notes.append(
+            "This figure was not verified for a single fit. Do not invent a size, "
+            "part, oil, coolant, tire, bulb, or car-seat claim from another year or listing."
+        )
+    if not notes:
+        return text
+    note_html = "".join(f'<p class="note">{E(n)}</p>' for n in notes)
+    return f"{text}{note_html}"
+
+def verify_fitment_html():
+    return (
+        '<div class="verify-box" role="note">'
+        "<p><strong>Verify before you buy or install.</strong> These lines quote what "
+        "an owner's manual or NHTSA published for a model year. They are not a "
+        "guarantee of fit, compatibility, safety, or completeness for your vehicle. "
+        "Confirm every part, fluid, tire, bulb, oil, coolant, car seat, or other "
+        "fitment claim against the owner's manual for your exact trim and against "
+        "the vehicle itself. For recalls and official park or repair warnings, enter "
+        f'the VIN at <a href="https://www.nhtsa.gov/recalls" rel="nofollow noopener" '
+        'target="_blank">nhtsa.gov/recalls</a>. If trim is unknown or the manual '
+        "lists more than one package, fail closed: do not pick a single fit from this page.</p>"
+        "</div>"
+    )
 
 def vehicle_page(v, by_model):
     path = vpath(v)
@@ -418,7 +466,7 @@ def vehicle_page(v, by_model):
         hub = next(p for p in PARTS if p[0] == key or (key == "rear" and p[0] == "wiper"))
         rows.append(
             f'<tr><th scope="row"><a href="{u("/fitment/" + hub[1] + "/")}">{E(label)}</a></th>'
-            f'<td>{E(value)}</td><td>Owner\'s manual cited below</td></tr>')
+            f'<td>{fitment_value_cell(value)}</td><td>Owner\'s manual cited below</td></tr>')
     # lead answers
     fm = fit_map(v)
     lead = []
@@ -429,13 +477,13 @@ def vehicle_page(v, by_model):
     problem_html, faqs_extra = problems_block(v, nhtsa, checked)
     faqs = [
         (f"What battery does the {name} key fob take?",
-         fm["key"][1] + " Match the remote you hold to the description, because some model years print two different cells."),
+         fm["key"][1] + " Match the remote you hold to the description, because some model years print two different cells. This is not a guarantee of fit for every trim."),
         (f"Which wiper, bulb, and battery fit a {name}?",
-         "Battery: " + fm["key"][1] + " Front wiper: " + fm["wiper"][1] + " Headlight: " + fm["head"][1] + " Brake light: " + fm["brake"][1] + " Turn signal: " + fm["turn"][1]),
+         "Battery: " + fm["key"][1] + " Front wiper: " + fm["wiper"][1] + " Headlight: " + fm["head"][1] + " Brake light: " + fm["brake"][1] + " Turn signal: " + fm["turn"][1] + " Confirm against the owner's manual and the vehicle for your trim. No guarantee of fit."),
         (f"Where do I find the tire size and the bulb chart for a {name}?",
-         "Tire size and cold pressure are on the driver's door jamb label. The bulb types in the table on this page are taken from the owner's manual cited below, not from that label. If the manual lists more than one lamp package, match the row to the lamps on your vehicle."),
+         "Tire size and cold pressure are on the driver's door jamb label. The bulb types in the table on this page are taken from the owner's manual cited below, not from that label. If the manual lists more than one lamp package or your trim is unknown, fail closed: do not pick a single bulb, oil, coolant, tire, or car-seat claim from this page."),
         (f"Where do I look up recalls on a {name}?",
-         "Go to https://www.nhtsa.gov/recalls and enter the VIN from the driver's door jamb. The campaigns listed on this page are what NHTSA's public recalls API returned for this model year on " + checked + "."),
+         "Go to https://www.nhtsa.gov/recalls and enter the VIN from the driver's door jamb. Verify by VIN and trim, and read NHTSA's official campaign warnings for your vehicle. The campaigns listed on this page are what NHTSA's public recalls API returned for this model year on " + checked + ". A model-year list is not a guarantee that a campaign applies, or does not apply, to your car."),
     ]
     sibs = [o for o in by_model.get((v["make"], v["model"]), []) if o["year"] != v["year"]]
     sib_html = ""
@@ -476,7 +524,8 @@ def vehicle_page(v, by_model):
 {hero}
 <div class="answer"><p><strong>Direct answer</strong></p><ul>{"".join(lead)}</ul></div>
 {note}
-<p>Confirm every part against the owner's manual and the vehicle itself. This is a guide, not a repair instruction. Lamp packages change by trim, and a later book can change a chart. See the <a href="{u('/fitment/')}">fitment guide</a> for how we read a chart, and the <a href="{u('/fitment/key-fob-battery/')}">key fob battery</a> hub if you only need the cell.</p>
+{verify_fitment_html()}
+<p>This is a guide, not a repair instruction and not a guarantee of fit. Lamp packages, fluids, tires, and other parts can change by trim, and a later book can change a chart. See the <a href="{u('/fitment/')}">fitment guide</a> for how we read a chart, and the <a href="{u('/fitment/key-fob-battery/')}">key fob battery</a> hub if you only need the cell.</p>
 <h2>Part fit</h2>
 <div class="tablewrap"><table class="list"><thead><tr><th scope="col">Part</th><th scope="col">What the manual prints</th><th scope="col">Source</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 {mid_related}
@@ -496,33 +545,60 @@ def vehicle_page(v, by_model):
     crumbs = [("/", "Home"), ("/cars/", "Cars"), (make_href, v["make"]), (model_href, v["model"]), (path, v["year"])]
     write(path, page(path, title, desc, body, [article, faqld], crumbs, modified=v["modified"]))
 
+def recall_verify_html():
+    return (
+        '<div class="verify-box" role="note">'
+        "<p><strong>Verify recalls by VIN and trim.</strong> Model-year campaign lists "
+        "are incomplete for a specific car. Enter the VIN at "
+        '<a href="https://www.nhtsa.gov/recalls" rel="nofollow noopener" target="_blank">'
+        "nhtsa.gov/recalls</a>, confirm the trim, and follow NHTSA's official campaign "
+        "warnings (including any park-it or do-not-drive instructions). This page does "
+        "not guarantee that a campaign applies or does not apply to your vehicle.</p>"
+        "</div>"
+    )
+
 def problems_block(v, nhtsa, checked=PUBLISHED_H):
     if not v["nhtsa"]:
         return ('''<h2>Common problems on record</h2>
-<p>NHTSA's recalls API does not accept this model name, so this page does not invent a recall list and does not borrow another model's campaigns. Look up the VIN at <a href="https://www.nhtsa.gov/recalls" rel="nofollow noopener" target="_blank">nhtsa.gov/recalls</a>.</p>''', "")
+''' + recall_verify_html() + '''
+<p>NHTSA's recalls API does not accept this model name, so this page does not invent a recall list and does not borrow another model's campaigns. Look up the VIN and trim at <a href="https://www.nhtsa.gov/recalls" rel="nofollow noopener" target="_blank">nhtsa.gov/recalls</a> and read the official warnings there.</p>''', "")
     if not nhtsa:
         return ('''<h2>Common problems on record</h2>
-<p>The NHTSA file for this page has not been retrieved yet. Look up the VIN at <a href="https://www.nhtsa.gov/recalls" rel="nofollow noopener" target="_blank">nhtsa.gov/recalls</a>.</p>''', "")
+''' + recall_verify_html() + '''
+<p>The NHTSA file for this page has not been retrieved yet. Look up the VIN and trim at <a href="https://www.nhtsa.gov/recalls" rel="nofollow noopener" target="_blank">nhtsa.gov/recalls</a> and follow official campaign warnings.</p>''', "")
     chunks = ["<h2>Common problems on record</h2>",
-              "<p>These are NHTSA recall campaigns and owner complaint counts. They are not a ranked list of what will fail, and a complaint is not a finding that a defect exists.</p>"]
+              recall_verify_html(),
+              "<p>These are NHTSA recall campaigns and owner complaint counts for the model year. They are not a ranked list of what will fail, not a finding that a defect exists, and not a guarantee about your VIN or trim.</p>"]
     for g in nhtsa["groups"]:
         label = f"{v['make']} {g['model']} {v['year']}"
         rec = g["recalls"]
         chunks.append(f"<h3>Recalls filed for {E(label)}</h3>")
         if rec.get("error"):
-            chunks.append("<p>The recalls API did not return a campaign list for this model name. Look up the VIN at <a href=\"https://www.nhtsa.gov/recalls\" rel=\"nofollow noopener\" target=\"_blank\">nhtsa.gov/recalls</a>.</p>")
+            chunks.append("<p>The recalls API did not return a campaign list for this model name. Look up the VIN and trim at <a href=\"https://www.nhtsa.gov/recalls\" rel=\"nofollow noopener\" target=\"_blank\">nhtsa.gov/recalls</a>.</p>")
         elif not rec.get("items"):
-            chunks.append("<p>The recalls API returned no campaigns for this model year.</p>")
+            chunks.append("<p>The recalls API returned no campaigns for this model year. Still verify your VIN at NHTSA; an empty model-year list is not a clean bill for a specific car.</p>")
         else:
             trs = []
+            park_notes = []
             for item in rec["items"]:
                 camp = f"https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber={item['id']}"
-                flag = " Park the vehicle if NHTSA says so." if item.get("park") else ""
+                flag = ""
+                if item.get("park"):
+                    flag = " Official NHTSA park-it / do-not-drive style warning may apply. Open the campaign and follow NHTSA."
+                    park_notes.append(item["id"])
                 trs.append(
                     f'<tr><td>{ext_link(item["id"], camp)}</td><td>{E(item["component"])}</td>'
                     f'<td>{E(item["date"])}{E(flag)}</td></tr>')
-            chunks.append('<div class="tablewrap"><table class="list"><thead><tr><th scope="col">Campaign</th><th scope="col">Component</th><th scope="col">Report received</th></tr></thead><tbody>'
+            chunks.append('<div class="tablewrap"><table class="list"><thead><tr><th scope="col">Campaign</th><th scope="col">Component</th><th scope="col">Report received / official warning</th></tr></thead><tbody>'
                           + "".join(trs) + "</tbody></table></div>")
+            if park_notes:
+                ids = ", ".join(park_notes)
+                chunks.append(
+                    f'<p class="note"><strong>Official NHTSA warning:</strong> campaign '
+                    f"{E(ids)} was flagged with a park-it style signal in the API response. "
+                    "Open each campaign at NHTSA, verify by VIN and trim, and follow the "
+                    "agency's instructions. This site does not decide whether your vehicle "
+                    "is safe to drive.</p>")
         comp = g["complaints"]
         chunks.append(f"<h3>Owner complaints filed for {E(label)}</h3>")
         if comp.get("error"):
@@ -695,9 +771,11 @@ def fitment_pages():
 <h2>Wiper size</h2>
 <p>Some manuals print an inch length. Ford's books often print a Motorcraft part number instead, and they do not print the inches next to it. We do not turn a part number into a length. Rear wipers are listed only when the manual prints a rear part. See the <a href="{u('/fitment/wiper-blades/')}">wiper blade</a> hub.</p>
 <h2>Bulb chart</h2>
-<p>The bulb chart is in the owner's manual, usually near the capacities or the light bulb section. It is not on the tire placard. The tire placard, on the driver's door jamb, is for tire size and cold pressure. Where a chart lists halogen and LED rows, both are on the page, because the trim decides which one you have. See <a href="{u('/fitment/headlight-bulbs/')}">headlights</a>, <a href="{u('/fitment/brake-lights/')}">brake lights</a>, and <a href="{u('/fitment/turn-signals/')}">turn signals</a>.</p>
+<p>The bulb chart is in the owner's manual, usually near the capacities or the light bulb section. It is not on the tire placard. The tire placard, on the driver's door jamb, is for tire size and cold pressure. Where a chart lists halogen and LED rows, both are on the page, because the trim decides which one you have. If your trim is unknown, fail closed: do not guess a single bulb, oil, coolant, tire, or car-seat fit. See <a href="{u('/fitment/headlight-bulbs/')}">headlights</a>, <a href="{u('/fitment/brake-lights/')}">brake lights</a>, and <a href="{u('/fitment/turn-signals/')}">turn signals</a>.</p>
+{verify_fitment_html()}
 <h2>Recalls</h2>
-<p>Open recalls are looked up with the VIN at <a href="https://www.nhtsa.gov/recalls" rel="nofollow noopener" target="_blank">nhtsa.gov/recalls</a>. The year pages also list the campaigns NHTSA's public API returned for that model year.</p>'''
+{recall_verify_html()}
+<p>Open recalls are looked up with the VIN and trim at <a href="https://www.nhtsa.gov/recalls" rel="nofollow noopener" target="_blank">nhtsa.gov/recalls</a>. Follow NHTSA's official campaign warnings. The year pages also list the campaigns NHTSA's public API returned for that model year; those lists are not a guarantee for a specific car.</p>'''
     faqs = [
         ("Which key fob battery fits my car?",
          "Open the year page for your make, model, and year, or use the picker on the home page. The cell is whatever that year's owner's manual prints, often a CR2032, and sometimes a second cell for a different remote. Do not buy from the model name alone."),
@@ -708,7 +786,7 @@ def fitment_pages():
         ("Where is the key fob battery printed?",
          "In the owner's manual chapter on the remote or the key. The cell type is a CR number such as CR2032. If the book lists two remotes, they can take two different cells."),
         ("Where do I look up a recall?",
-         "Enter the VIN at https://www.nhtsa.gov/recalls. A campaign number on our year pages links to NHTSA's record for that campaign."),
+         "Enter the VIN at https://www.nhtsa.gov/recalls, confirm the trim, and read NHTSA's official warnings. A campaign number on our year pages links to NHTSA's record for that campaign and is not a guarantee about your car."),
     ]
     faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faqs)
     body = f'<article class="prose"><p class="byline">By {BRAND}</p>{intro}<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>{faq_html}</section></article>'
@@ -813,13 +891,16 @@ def privacy_analytics():
         return (
             "<p>This preview build does not load Cloudflare Web Analytics or Google Analytics 4. "
             "The launch build loads Cloudflare Web Analytics on every page. That product does not use cookies and does not track you across sites. "
-            "Google Analytics 4 loads only after you accept the cookie banner. Consent Mode v2 starts with ad storage, ad user data, ad personalization, and analytics storage denied, and the Google Analytics script stays unloaded until you accept.</p>"
+            "Google Analytics 4 loads only after you accept the cookie banner. Consent Mode v2 starts with ad storage, ad user data, ad personalization, and analytics storage denied, and the Google Analytics script stays unloaded until you accept. "
+            "A Global Privacy Control (GPC) signal is treated as Reject.</p>"
         )
     return (
         "<p>We use Cloudflare Web Analytics on every page to count visits. It does not use cookies and does not track you across sites. "
-        "We use Google Analytics 4 only after you accept the cookie banner. Consent Mode v2 keeps ad storage, ad user data, ad personalization, and analytics storage denied until then, and the Google Analytics script does not load. "
-        "If you accept, analytics storage is granted and Google Analytics 4 may set a cookie to measure visits. Accepting this banner does not grant ad storage. "
-        "Use Cookie settings in the footer to change your choice. Choosing reject after an accept sets analytics storage back to denied. A hit may already have been sent.</p>"
+        "We use Google Analytics 4 only after you accept the cookie banner. Consent Mode v2 keeps ad storage, ad user data, ad personalization, and analytics storage denied until then, and the Google Analytics script does not load before Accept. "
+        "If you accept, analytics storage is granted and Google Analytics 4 may set a cookie to measure visits. Page location sent to Google Analytics is limited to the path (query strings and fragments are stripped). "
+        "Accepting this banner grants analytics only. It does not grant ad storage, ad user data, or ad personalization, and it does not load AdSense. "
+        "Use Cookie settings in the footer to change your choice. Choosing Reject after Accept sets analytics storage back to denied; a hit may already have been sent. "
+        "A browser Global Privacy Control (GPC) signal is treated as Reject.</p>"
     )
 
 def privacy_cookies():
@@ -831,7 +912,22 @@ def privacy_cookies():
     return (
         "<p>Cloudflare Web Analytics does not use cookies. Google Analytics 4 may set a cookie only after you accept. "
         "The accept or reject choice is stored in local storage in your browser so the banner can stay dismissed. It stays on your device. "
+        "This site does not currently set advertising cookies because AdSense is detached. "
         f"{BRAND} does not sell personal information.</p>"
+    )
+
+def privacy_advertising():
+    return (
+        f"<p>Google AdSense is detached on {BRAND} today. The publisher id {ADSENSE_CLIENT} is reserved for a future review, "
+        "but pages do not include the AdSense meta tag or the adsbygoogle script, ad units are not placed, and ads.txt is empty. "
+        "Accepting the analytics banner does not load ads and does not grant ad storage, ad user data, or ad personalization. "
+        "Consent Mode v2 defaults keep those ad signals denied. There is no Google-certified CMP on this site. "
+        "If AdSense is enabled later, non-personalized ads would be required in the EEA/UK/CH until a certified CMP is in place, "
+        "and this policy would be updated before that change. See "
+        '<a href="https://policies.google.com/technologies/ads" rel="nofollow noopener" target="_blank">how Google uses cookies in advertising</a> '
+        "for Google's general description. Optional opt-outs for personalized advertising elsewhere on the web: "
+        '<a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a> and '
+        '<a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a>.</p>'
     )
 
 def simple(path, title, desc, h1, inner, crumb=None, legal=False, modified=None, published=None):
@@ -854,9 +950,9 @@ def static_pages():
            "Where Which Car Fit's battery, wiper, bulb, and recall facts come from.",
            "Sources and methods", f'''
 <p>Last checked {PUBLISHED_H}.</p>
-<h2>Owner's manuals</h2><p>Battery type, wiper part or length, and bulb type come from that model year's owner's manual. The page number or the chart name is in the source note. If a chart lists two lamp packages, both stay on the page. If the manual does not print a figure, we do not borrow one from a parts counter, a forum, or another year.</p>
-<h2>NHTSA</h2><p>Recall campaigns come from NHTSA's recalls API for that make, model, and model year. Complaint counts come from the complaints API. We store the count and the component names, not the complaint stories. A complaint is an owner report. It is not a finding that a part is defective. The VIN lookup at nhtsa.gov/recalls is the check for a specific car.</p>
-<h2>What we leave out</h2><p>We do not print repair steps. We do not turn a Motorcraft part number into an inch length unless the manual prints the inches. We do not use another site's bulb chart as the source.</p>
+<h2>Owner's manuals</h2><p>Battery type, wiper part or length, and bulb type come from that model year's owner's manual. The page number or the chart name is in the source note. If a chart lists two lamp packages, both stay on the page and we do not pick a single guaranteed fit. If the manual does not print a figure, or trim is unknown, we fail closed and do not borrow one from a parts counter, a forum, or another year. The same rule applies to any oil, coolant, tire, car-seat, or other fitment claim.</p>
+<h2>NHTSA</h2><p>Recall campaigns come from NHTSA's recalls API for that make, model, and model year. Complaint counts come from the complaints API. We store the count and the component names, not the complaint stories. A complaint is an owner report. It is not a finding that a part is defective. The VIN and trim lookup at <a href="https://www.nhtsa.gov/recalls" rel="nofollow noopener" target="_blank">nhtsa.gov/recalls</a> is the check for a specific car, and NHTSA's official warnings control.</p>
+<h2>What we leave out</h2><p>We do not print repair steps. We do not turn a Motorcraft part number into an inch length unless the manual prints the inches. We do not use another site's bulb chart as the source. We do not invent a fit when the book is silent.</p>
 <h2>Dates</h2><p>The published date is the day the page was first written. It does not change on a rebuild. The modified date changes when a fact on the page changes.</p>''', "Sources and methods")
     simple("/image-policy/", f"Image policy | {BRAND}", "How Which Car Fit uses images, diagrams, and car maker marks.",
            "Image policy", f'''
@@ -874,8 +970,8 @@ def static_pages():
     D = PUBLISHED_H
     legal = {
         "/terms/": ("Terms of Use", f'''<p>Last updated {D}. These terms govern your use of whichcarfit.com ("{BRAND}", "we", "us"). {BRAND} is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company. By using the site you agree to these terms.</p>
-<h2>Information only</h2><p>{BRAND} provides general information about published part fit and public safety filings. It is not repair instruction, and it is not professional advice. Always confirm a part on the vehicle and in the owner's manual. Recalls for a specific car are confirmed with the VIN at NHTSA.</p>
-<h2>Accuracy</h2><p>We cite our sources and we leave out what we cannot verify. We do not warrant that a page is complete or current. Manuals are revised, and trims differ.</p>
+<h2>Information only</h2><p>{BRAND} provides general information about published part fit and public safety filings. It is not repair instruction, not professional advice, and not a guarantee of fit. Always confirm a part, fluid, tire, bulb, oil, coolant, car seat, or other claim on the vehicle and in the owner's manual for your trim. Recalls for a specific car are confirmed with the VIN and trim at <a href="https://www.nhtsa.gov/recalls" rel="nofollow noopener" target="_blank">nhtsa.gov/recalls</a>, and official NHTSA warnings control.</p>
+<h2>Accuracy</h2><p>We cite our sources and we leave out what we cannot verify. We do not warrant that a page is complete or current. Manuals are revised, and trims differ. When trim is unknown, fail closed.</p>
 <h2>Acceptable use</h2><p>You may view pages and share links for personal, non commercial use. You may not scrape the site in bulk, republish our original text, or try to disrupt the site.</p>
 <h2>Intellectual property</h2><p>Original text, the compilation of these pages, and the site design belong to Joshua Israel Ventures LLC. Vehicle names and trademarks belong to their owners and are used only to identify the vehicles. Their use does not imply affiliation or endorsement.</p>
 <h2>Third party services</h2><p>We link to owner's manuals, NHTSA, and other sources. The site is hosted on GitHub Pages. We are not responsible for those sites.</p>
@@ -883,33 +979,33 @@ def static_pages():
 <h2>Indemnity</h2><p>You agree to indemnify Joshua Israel Ventures LLC against claims arising from your misuse of the site or your breach of these terms.</p>
 <h2>Governing law</h2><p>These terms are governed by the laws of the State of Florida, United States, without regard to conflict of law rules.</p>
 <h2>Changes</h2><p>We may update these terms. The date above is the latest version. Questions: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>'''),
-        "/privacy/": ("Privacy Policy", f'''<p>Last updated 19 Nov 2026. This policy explains how {BRAND} (whichcarfit.com), a trade name of Joshua Israel Ventures LLC, a Florida limited liability company, handles information.</p>
+        "/privacy/": ("Privacy Policy", f'''<p>Last updated 1 Jan 2027. This policy explains how {BRAND} (whichcarfit.com), a trade name of Joshua Israel Ventures LLC, a Florida limited liability company, handles information.</p>
 <h2>Analytics</h2>{privacy_analytics()}
 <h2>Email</h2><p>If you email {CONTACT_EMAIL}, we receive your address and your message so we can reply. We keep them only as long as needed for that reply and for a correction log.</p>
-<h2>Advertising</h2><p>To keep {BRAND} free, pages may load Google AdSense. The AdSense account meta and script are present sitewide. Ad units are not placed on pages yet. Google and its partners may use cookies or similar technologies to serve and measure ads once units are enabled. See <a href="https://policies.google.com/technologies/ads" rel="nofollow noopener" target="_blank">how Google uses cookies in advertising</a>. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a>. Consent Mode on this site keeps ad storage denied until you accept.</p>
-<h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses information from sites or apps that use its services</a>.</p>
+<h2>Advertising</h2>{privacy_advertising()}
 <h2>Cookies</h2>{privacy_cookies()}
 <h2>Hosting</h2><p>The site is hosted on GitHub Pages, which may log IP addresses for security and operations.</p>
 <h2>Your rights</h2><p>You can ask us to access, correct, or delete personal information we hold. Email {CONTACT_EMAIL}. Residents of some states may have additional rights, which we will honor.</p>
 <h2>Children</h2><p>The site is not directed to children under 13. We do not knowingly collect personal information from children.</p>
 <h2>Changes</h2><p>We will post changes on this page with a new date.</p>'''),
-        "/disclaimer/": ("Disclaimer", f'''<p>Last updated {D}.</p>
+        "/disclaimer/": ("Disclaimer", f'''<p>Last updated 1 Jan 2027.</p>
 <h2>Not a car maker</h2><p>{BRAND} is an independent site. It is not affiliated with, endorsed by, or sponsored by any car maker, dealer, or parts seller. Names are used only to identify the vehicles.</p>
-<h2>Confirm the part</h2><p>Manuals change, and two trims of the same model year can take different lamps. The manual and the vehicle win over this page. This is a guide, not a repair instruction.</p>
-<h2>Recalls</h2><p>Recall lists are what NHTSA published for the model year when we retrieved them. A specific car can differ. Check the VIN at NHTSA.</p>
+<h2>Confirm the part</h2><p>Manuals change, and two trims of the same model year can take different lamps, fluids, tires, or other parts. The owner's manual and the vehicle win over this page. This is a guide, not a repair instruction, and not a guarantee of fit. If trim is unknown or the manual lists more than one package, fail closed: do not pick a single oil, coolant, tire, bulb, car-seat, or other fitment claim from this site.</p>
+<h2>Recalls</h2><p>Recall lists are what NHTSA published for the model year when we retrieved them. A specific car can differ. Verify by VIN and trim at <a href="https://www.nhtsa.gov/recalls" rel="nofollow noopener" target="_blank">nhtsa.gov/recalls</a> and follow NHTSA's official campaign warnings.</p>
 <h2>Corrections</h2><p>Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> and we will correct a verified mistake.</p>
 <h2>Limitation of liability</h2><p>To the extent permitted by law, Joshua Israel Ventures LLC is not liable for a loss from reliance on this site. See the <a href="{u('/terms/')}">terms of use</a>.</p>'''),
         "/copyright/": ("Copyright and DMCA Policy", f'''<p>Last updated {D}. Original text and the compilation of these pages are owned by Joshua Israel Ventures LLC. Facts are cited to the manuals and to NHTSA. See the <a href="{u('/image-policy/')}">image policy</a>.</p>
 <h2>Reporting infringement</h2><p>If you believe material on this site infringes your copyright, email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> with: your name and contact details; a description of the work; the URL on our site; a statement that you have a good faith belief the use is not authorized; a statement, under penalty of perjury, that the notice is accurate and that you are the owner or are authorized to act; and your physical or electronic signature. We will review notices and remove or disable material where appropriate.</p>
 <h2>Counter notice</h2><p>If your material was removed and you believe that was a mistake, you may send a counter notice with the details required by 17 U.S.C. § 512(g).</p>
 <h2>Repeat infringers</h2><p>We will act against repeat infringement where appropriate.</p>'''),
-        "/ad-disclosure/": ("Advertising and Affiliate Disclosure", f'''<p>Last updated 19 Nov 2026. {BRAND} is free to use. Pages include the Google AdSense head script and publisher meta ({ADSENSE_CLIENT}) so the site can be reviewed. Ad units are not placed on pages yet, and there are no affiliate links today.</p>
-<p>When ad units go live, Google may show ads on a page. The site may also link to a seller for the exact part type the manual names, such as a CR2032 when the manual says CR2032. We will not invent a compatibility claim to earn a fee. Any paid link will be labeled.</p>
+        "/ad-disclosure/": ("Advertising and Affiliate Disclosure", f'''<p>Last updated 1 Jan 2027. {BRAND} is free to use. Google AdSense is detached: pages do not load the AdSense meta tag or adsbygoogle script, ad units are not placed, ads.txt is empty, and the analytics Accept button does not enable ads. Publisher id {ADSENSE_CLIENT} is reserved only for a possible future review. There are no affiliate links today.</p>
+<p>If ad units are enabled later, this disclosure and the privacy policy will be updated first. Any future paid link will be labeled, and we will not invent a compatibility claim to earn a fee.</p>
 <h2>Editorial independence</h2><p>No car maker pays for a change to a chart. Questions: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>'''),
     }
     legal_mod = {
-        "/privacy/": "2026-11-19",
-        "/ad-disclosure/": "2026-11-19",
+        "/privacy/": "2027-01-01",
+        "/ad-disclosure/": "2027-01-01",
+        "/disclaimer/": "2027-01-01",
     }
     for path, (title, inner) in legal.items():
         simple(path, f"{title} | {BRAND}", f"{title} for {BRAND} (whichcarfit.com).", title, inner,
