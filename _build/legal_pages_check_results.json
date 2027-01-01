@@ -1,0 +1,50 @@
+{
+  "pages": [
+    {
+      "page": "/privacy/",
+      "status": "ok",
+      "notes": "present"
+    },
+    {
+      "page": "/terms/",
+      "status": "ok",
+      "notes": "present"
+    },
+    {
+      "page": "/disclaimer/",
+      "status": "ok",
+      "notes": "present"
+    },
+    {
+      "page": "/copyright/",
+      "status": "ok",
+      "notes": "present"
+    },
+    {
+      "page": "/ad-disclosure/",
+      "status": "ok",
+      "notes": "present"
+    },
+    {
+      "page": "/contact/",
+      "status": "ok",
+      "notes": "present"
+    },
+    {
+      "page": "/about/",
+      "status": "ok",
+      "notes": "present"
+    },
+    {
+      "page": "/image-policy/",
+      "status": "ok",
+      "notes": "present"
+    },
+    {
+      "page": "/methodology/",
+      "status": "ok",
+      "notes": "present"
+    }
+  ],
+  "issues": []
+}

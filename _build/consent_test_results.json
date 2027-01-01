@@ -1,0 +1,496 @@
+{
+  "note": "Real geo-IP cannot be simulated; EEA-like runs use de-DE + Europe/Berlin only. Sec-GPC header is sent; static JS also honors navigator.globalPrivacyControl when exposed.",
+  "local_target": "zero googletagmanager/analytics/ads requests before Accept or after Reject/GPC",
+  "issues": [],
+  "runs": [
+    {
+      "name": "local-US",
+      "base": "http://127.0.0.1:8765",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "stages": [
+        {
+          "label": "1_first_load",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [],
+          "localStorage": {},
+          "bannerVisible": 1,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "2_after_reject",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [],
+          "localStorage": {
+            "whichcarfit-consent": "denied"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "3_after_withdraw_reject",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [],
+          "localStorage": {
+            "whichcarfit-consent": "denied"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "4_after_accept",
+          "trackingRequests": [
+            {
+              "stage": "4_after_accept",
+              "url": "https://www.googletagmanager.com/gtag/js"
+            },
+            {
+              "stage": "4_after_accept",
+              "url": "https://www.google-analytics.com/g/collect"
+            }
+          ],
+          "trackingCount": 2,
+          "cookies": [
+            {
+              "name": "_ga",
+              "domain": "127.0.0.1"
+            },
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": "127.0.0.1"
+            }
+          ],
+          "localStorage": {
+            "whichcarfit-consent": "granted"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        }
+      ]
+    },
+    {
+      "name": "local-EEA-like",
+      "base": "http://127.0.0.1:8765",
+      "locale": "de-DE",
+      "timezoneId": "Europe/Berlin",
+      "stages": [
+        {
+          "label": "1_first_load",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [],
+          "localStorage": {},
+          "bannerVisible": 1,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "2_after_reject",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [],
+          "localStorage": {
+            "whichcarfit-consent": "denied"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "3_after_withdraw_reject",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [],
+          "localStorage": {
+            "whichcarfit-consent": "denied"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "4_after_accept",
+          "trackingRequests": [
+            {
+              "stage": "4_after_accept",
+              "url": "https://www.googletagmanager.com/gtag/js"
+            },
+            {
+              "stage": "4_after_accept",
+              "url": "https://www.google-analytics.com/g/collect"
+            }
+          ],
+          "trackingCount": 2,
+          "cookies": [
+            {
+              "name": "_ga",
+              "domain": "127.0.0.1"
+            },
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": "127.0.0.1"
+            }
+          ],
+          "localStorage": {
+            "whichcarfit-consent": "granted"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        }
+      ]
+    },
+    {
+      "name": "local-US-GPC-header",
+      "base": "http://127.0.0.1:8765",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "stages": [
+        {
+          "label": "1_first_load",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [],
+          "localStorage": {},
+          "bannerVisible": 1,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "2_gpc_idle",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [],
+          "localStorage": {},
+          "bannerVisible": 1,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        }
+      ]
+    },
+    {
+      "name": "local-US-GPC-nav",
+      "base": "http://127.0.0.1:8765",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "stages": [
+        {
+          "label": "1_first_load",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [],
+          "localStorage": {
+            "whichcarfit-consent": "denied"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "2_gpc_idle",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [],
+          "localStorage": {
+            "whichcarfit-consent": "denied"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        }
+      ]
+    },
+    {
+      "name": "live-US",
+      "base": "https://whichcarfit.com",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "stages": [
+        {
+          "label": "1_first_load",
+          "trackingRequests": [
+            {
+              "stage": "1_first_load",
+              "url": "https://www.googletagmanager.com/gtag/js"
+            },
+            {
+              "stage": "1_first_load",
+              "url": "https://www.google-analytics.com/g/collect"
+            }
+          ],
+          "trackingCount": 2,
+          "cookies": [
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": ".whichcarfit.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".whichcarfit.com"
+            }
+          ],
+          "localStorage": {},
+          "bannerVisible": 1,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "2_after_reject",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": ".whichcarfit.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".whichcarfit.com"
+            }
+          ],
+          "localStorage": {
+            "whichcarfit-consent": "denied"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "3_after_withdraw_reject",
+          "trackingRequests": [
+            {
+              "stage": "3_after_withdraw_reject",
+              "url": "https://www.google-analytics.com/g/collect"
+            }
+          ],
+          "trackingCount": 1,
+          "cookies": [
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": ".whichcarfit.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".whichcarfit.com"
+            }
+          ],
+          "localStorage": {
+            "whichcarfit-consent": "denied"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "4_after_accept",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [
+            {
+              "name": "_ga",
+              "domain": ".whichcarfit.com"
+            },
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": ".whichcarfit.com"
+            }
+          ],
+          "localStorage": {
+            "whichcarfit-consent": "granted"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        }
+      ]
+    },
+    {
+      "name": "live-EEA-like",
+      "base": "https://whichcarfit.com",
+      "locale": "de-DE",
+      "timezoneId": "Europe/Berlin",
+      "stages": [
+        {
+          "label": "1_first_load",
+          "trackingRequests": [
+            {
+              "stage": "1_first_load",
+              "url": "https://www.googletagmanager.com/gtag/js"
+            },
+            {
+              "stage": "1_first_load",
+              "url": "https://www.google-analytics.com/g/collect"
+            }
+          ],
+          "trackingCount": 2,
+          "cookies": [
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": ".whichcarfit.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".whichcarfit.com"
+            }
+          ],
+          "localStorage": {},
+          "bannerVisible": 1,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "2_after_reject",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": ".whichcarfit.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".whichcarfit.com"
+            }
+          ],
+          "localStorage": {
+            "whichcarfit-consent": "denied"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "3_after_withdraw_reject",
+          "trackingRequests": [
+            {
+              "stage": "3_after_withdraw_reject",
+              "url": "https://www.google-analytics.com/g/collect"
+            }
+          ],
+          "trackingCount": 1,
+          "cookies": [
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": ".whichcarfit.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".whichcarfit.com"
+            }
+          ],
+          "localStorage": {
+            "whichcarfit-consent": "denied"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "4_after_accept",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [
+            {
+              "name": "_ga",
+              "domain": ".whichcarfit.com"
+            },
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": ".whichcarfit.com"
+            }
+          ],
+          "localStorage": {
+            "whichcarfit-consent": "granted"
+          },
+          "bannerVisible": 0,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        }
+      ]
+    },
+    {
+      "name": "live-US-GPC-header",
+      "base": "https://whichcarfit.com",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "stages": [
+        {
+          "label": "1_first_load",
+          "trackingRequests": [
+            {
+              "stage": "1_first_load",
+              "url": "https://www.googletagmanager.com/gtag/js"
+            },
+            {
+              "stage": "1_first_load",
+              "url": "https://www.google-analytics.com/g/collect"
+            }
+          ],
+          "trackingCount": 2,
+          "cookies": [
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": ".whichcarfit.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".whichcarfit.com"
+            }
+          ],
+          "localStorage": {},
+          "bannerVisible": 1,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        },
+        {
+          "label": "2_gpc_idle",
+          "trackingRequests": [],
+          "trackingCount": 0,
+          "cookies": [
+            {
+              "name": "_ga_D1K0454SBE",
+              "domain": ".whichcarfit.com"
+            },
+            {
+              "name": "_ga",
+              "domain": ".whichcarfit.com"
+            }
+          ],
+          "localStorage": {},
+          "bannerVisible": 1,
+          "acceptCount": 1,
+          "rejectCount": 1,
+          "cookieSettings": 1
+        }
+      ]
+    }
+  ]
+}

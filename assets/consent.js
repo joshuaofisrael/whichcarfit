@@ -7,6 +7,30 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 
+  function deniedState() {
+    return {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied"
+    };
+  }
+
+  function cleanPageLocation() {
+    try {
+      return window.location.origin + window.location.pathname;
+    } catch (e) {
+      return undefined;
+    }
+  }
+
+  function gpcOn() {
+    try {
+      if (navigator.globalPrivacyControl === true) return true;
+    } catch (e) {}
+    return false;
+  }
+
   function show() {
     banner.hidden = false;
   }
@@ -21,24 +45,32 @@
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
     s.onload = function () {
       window.gtag("js", new Date());
-      window.gtag("config", id);
+      var cfg = { anonymize_ip: true };
+      var loc = cleanPageLocation();
+      if (loc) cfg.page_location = loc;
+      window.gtag("config", id, cfg);
     };
     document.head.appendChild(s);
   }
   function grant() {
+    if (gpcOn()) {
+      deny();
+      return;
+    }
     try { localStorage.setItem(KEY, "granted"); } catch (e) {}
-    window.gtag("consent", "update", { analytics_storage: "granted" });
+    // Accept grants analytics only. Ad signals stay denied; AdSense is not loaded.
+    window.gtag("consent", "update", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "granted"
+    });
     load();
     hide();
   }
   function deny() {
     try { localStorage.setItem(KEY, "denied"); } catch (e) {}
-    window.gtag("consent", "update", {
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: "denied"
-    });
+    window.gtag("consent", "update", deniedState());
     hide();
   }
   var accept = document.getElementById("consent-accept");
@@ -50,11 +82,17 @@
     settings.addEventListener("click", function (e) {
       e.preventDefault();
       show();
-      if (accept) accept.focus();
+      if (reject) reject.focus();
+      else if (accept) accept.focus();
     });
+  }
+  if (gpcOn()) {
+    deny();
+    return;
   }
   var choice = null;
   try { choice = localStorage.getItem(KEY); } catch (e) {}
   if (choice === "granted") grant();
-  else if (choice !== "denied") show();
+  else if (choice === "denied") hide();
+  else show();
 })();

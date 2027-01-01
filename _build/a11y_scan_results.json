@@ -1,0 +1,29 @@
+{
+  "standard": "axe-core WCAG 2.2 AA tags where available",
+  "results": [
+    {
+      "path": "/",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 0
+    },
+    {
+      "path": "/privacy/",
+      "violations": [],
+      "passes": 23,
+      "incomplete": 0
+    },
+    {
+      "path": "/cars/toyota/rav4/2023/",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 1
+    },
+    {
+      "path": "/fitment/",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0
+    }
+  ]
+}
